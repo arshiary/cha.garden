@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cha's Garden - Toko bunga UMKM whimsical yang merangkai cerita dan makna floriografi di setiap kelopak bunga segar, tersedia pembelian satuan maupun buket.">
+    <title>Cha's Garden — Merangkai Cerita di Setiap Kelopak</title>
+    
+    <!-- Google Fonts: Berkshire Swash (Whimsical Storybook Display), Playfair Display (Romantic Serif), & Quicksand (Soft Clean Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            700: '#2E523F',
+                            800: '#264334',
+                            900: '#1A3024',
+                        },
+                        moss: {
+                            100: '#E3ECD9',
+                            200: '#CEDEC0',
+                            400: '#8AA874',
+                            500: '#6B8E55',
+                            600: '#537240',
+                        },
+                        petal: {
+                            100: '#FBE0E6',
+                            200: '#F7C6D2',
+                            300: '#F1A6B9',
+                            400: '#E47E9A',
+                            600: '#C44D6E',
+                            800: '#8A2B46',
+                        },
+                        butter: {
+                            100: '#FDF1D6',
+                            200: '#F9E2B0',
+                            400: '#E8BE6B',
+                        }
+                    },
+                    fontFamily: {
+                        whimsical: ['"Berkshire Swash"', 'Georgia', 'serif'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Quicksand"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS untuk Tekstur Lukisan Pastel, Garis Painterly, & Sulur Whimsical (Tanpa Putih Polos) -->
+    <style>
+        /* Latar Belakang Utama: Kombinasi Garis Vertikal Painterly Pink & Sapuan Pastel Lukisan (Referensi 1 & 2) */
+        body {
+            background-color: #F9D2DC;
+            background-image: 
+                radial-gradient(circle at 12% 18%, rgba(253, 241, 214, 0.72) 0%, transparent 42%),
+                radial-gradient(circle at 86% 24%, rgba(227, 236, 217, 0.75) 0%, transparent 45%),
+                radial-gradient(circle at 22% 68%, rgba(227, 236, 217, 0.65) 0%, transparent 48%),
+                radial-gradient(circle at 78% 82%, rgba(253, 241, 214, 0.75) 0%, transparent 44%),
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(251, 224, 230, 0.85) 0px,
+                    rgba(251, 224, 230, 0.85) 26px,
+                    rgba(235, 146, 170, 0.34) 26px,
+                    rgba(241, 166, 185, 0.42) 31px,
+                    rgba(235, 146, 170, 0.25) 36px
+                );
+            color: #1A3024;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Tekstur Kertas Lukisan Cat Air / Gouache untuk Kartu (Pengganti Putih Polos) */
+        .painterly-card-pink {
+            background: linear-gradient(145deg, rgba(251, 224, 230, 0.94), rgba(247, 198, 210, 0.88));
+            box-shadow: 0 10px 28px -8px rgba(38, 67, 52, 0.16), inset 0 0 0 1.5px rgba(107, 142, 85, 0.35);
+        }
+
+        .painterly-card-sage {
+            background: linear-gradient(145deg, rgba(227, 236, 217, 0.95), rgba(206, 222, 192, 0.88));
+            box-shadow: 0 10px 28px -8px rgba(38, 67, 52, 0.16), inset 0 0 0 1.5px rgba(107, 142, 85, 0.4);
+        }
+
+        .painterly-card-butter {
+            background: linear-gradient(145deg, rgba(253, 241, 214, 0.95), rgba(249, 226, 176, 0.9));
+            box-shadow: 0 10px 28px -8px rgba(38, 67, 52, 0.16), inset 0 0 0 1.5px rgba(107, 142, 85, 0.38);
+        }
+
+        /* Fokus Keyboard yang Jelas untuk Aksesibilitas (Indikator C2) */
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: 3px solid #264334;
+            outline-offset: 3px;
+        }
+
+        /* Bingkai Lengkungan Taman Dongeng (Fairy-tale Arch) */
+        .arch-frame {
+            border-radius: 9999px 9999px 2.25rem 2.25rem;
+        }
+
+        /* Efek Teks Timbul Lembut agar Kontras di Atas Latar Bermotif (Indikator C2) */
+        .whimsical-title-shadow {
+            text-shadow: 2px 2px 0px rgba(253, 241, 214, 0.85), -1px -1px 0px rgba(251, 224, 230, 0.7);
+        }
+
+        /* Animasi Melayang & Berputar Halus */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: floatSlow 5.5s ease-in-out infinite;
+        }
+
+        @keyframes twinkleStar {
+            0%, 100% { opacity: 0.85; transform: scale(1) rotate(0deg); }
+            50% { opacity: 0.45; transform: scale(0.9) rotate(8deg); }
+        }
+        .animate-twinkle {
+            animation: twinkleStar 4s ease-in-out infinite;
+        }
+
+        /* Transisi Kartu Bunga */
+        .flower-card {
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+        }
+        .flower-card:hover {
+            transform: translateY(-6px) rotate(-0.4deg);
+            box-shadow: 0 22px 35px -10px rgba(38, 67, 52, 0.24);
+        }
+
+        /* Custom Scrollbar Bertema Taman Pastel */
+        ::-webkit-scrollbar {
+            width: 9px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FBE0E6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6B8E55;
+            border-radius: 9999px;
+            border: 2px solid #FBE0E6;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #264334;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-moss-200 selection:text-forest-900 relative">
+
+    <!-- ORNAMEN LATAR BELAKANG WHIMSICAL: Sulur Hijau Melingkar & Bintang-Bintang Sage Green (Sesuai Referensi 1 & 2) -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <!-- Sulur Melingkar Kiri Atas -->
+        <svg class="absolute -top-10 -left-12 w-72 h-72 sm:w-96 sm:h-96 text-moss-500/30" viewBox="0 0 300 300" fill="none">
+            <path d="M20 260 C 40 160, 140 190, 165 130 C 185 80, 120 45, 95 85 C 75 115, 115 145, 140 120 C 155 105, 138 85, 125 95" stroke="currentColor" stroke-width="11" stroke-linecap="round"/>
+            <path d="M60 280 C 110 210, 210 240, 245 170 C 270 120, 220 75, 195 105" stroke="#E47E9A" stroke-opacity="0.32" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="172" cy="95" r="4" fill="#E8BE6B" fill-opacity="0.65"/>
+            <circle cx="186" cy="112" r="3.5" fill="#E8BE6B" fill-opacity="0.65"/>
+            <circle cx="188" cy="134" r="4.5" fill="#E8BE6B" fill-opacity="0.65"/>
+        </svg>
+
+        <!-- Sulur Melingkar Kanan Tengah -->
+        <svg class="absolute top-1/3 -right-14 w-80 h-80 sm:w-[28rem] sm:h-[28rem] text-moss-600/25" viewBox="0 0 320 320" fill="none">
+            <path d="M300 40 C 220 70, 240 175, 175 190 C 120 202, 95 140, 135 115 C 165 95, 195 135, 165 160 C 148 175, 130 155, 142 142" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+            <path d="M280 250 C 210 220, 150 280, 95 245" stroke="#E8BE6B" stroke-opacity="0.4" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Sulur Melingkar Kiri Bawah -->
+        <svg class="absolute bottom-10 -left-10 w-80 h-80 text-moss-500/25" viewBox="0 0 300 300" fill="none">
+            <path d="M10 120 C 90 100, 110 210, 180 200 C 235 192, 245 130, 205 115 C 175 104, 155 145, 185 162" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Taburan Bintang Hijau Lumut & Outline Bintang Buttercream (Referensi 2) -->
+        <svg class="animate-twinkle absolute top-28 left-[14%] w-8 h-8 text-moss-500/65" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+        </svg>
+        <svg class="animate-twinkle absolute top-44 right-[12%] w-11 h-11 text-moss-500/60" style="animation-delay: 1.2s;" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+        </svg>
+        <svg class="animate-twinkle absolute top-[55%] left-[7%] w-10 h-10 text-butter-100" style="animation-delay: 0.7s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+        </svg>
+        <svg class="animate-twinkle absolute bottom-36 right-[16%] w-7 h-7 text-moss-600/55" style="animation-delay: 2s;" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+        </svg>
+    </div>
+
+    <!-- Skip to Main Content (Aksesibilitas Keyboard C2) -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-forest-800 focus:text-butter-100 focus:px-5 focus:py-2.5 focus:rounded-full focus:shadow-lg">
+        Langsung ke Konten Utama
+    </a>
+
+    <!-- HEADER & NAVIGASI (Semantik HTML5 - Aspek B4 & A4) -->
+    <header class="sticky top-0 z-40 bg-petal-100/90 backdrop-blur-md border-b-2 border-moss-400/45 shadow-xs">
+        <nav aria-label="Navigasi Utama" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo UMKM dengan Ornamen Sulur & Bintang -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-full bg-moss-100 border-2 border-moss-500/60 flex items-center justify-center text-forest-800 group-hover:rotate-6 transition-transform shadow-xs" aria-hidden="true">
+                        <!-- Ikon Sulur Bunga Whimsical SVG -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                            <path d="M12 7.5a4.5 4.5 0 1 1 4.5 4.5M12 7.5A4.5 4.5 0 1 0 7.5 12M12 7.5V9m-4.5 3a4.5 4.5 0 1 0 4.5 4.5M7.5 12H9m7.5 0a4.5 4.5 0 1 1-4.5 4.5m4.5-4.5H15m-3 4.5V15" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="12" cy="12" r="2.2" fill="#C44D6E" stroke="none"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-whimsical text-2xl sm:text-3xl text-forest-800 tracking-wide block leading-none">Cha's Garden</span>
+                        <span class="text-[11px] uppercase tracking-widest text-petal-800 font-bold">Whimsical Florist & Floriography</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#beranda" class="text-sm font-bold text-forest-800 hover:text-petal-600 transition-colors">Beranda</a>
+                    <a href="#katalog" class="text-sm font-bold text-forest-800 hover:text-petal-600 transition-colors">Katalog & Arti Bunga</a>
+                    <a href="#studio-buket" class="text-sm font-bold text-petal-600 hover:text-forest-800 transition-colors flex items-center gap-1">
+                        <span>✿</span> Rakit Buket Custom
+                    </a>
+                    <a href="#kertas-wrapping" class="text-sm font-bold text-forest-800 hover:text-petal-600 transition-colors">Kertas Wrapping</a>
+                    <a href="#pesan" class="px-5 py-2.5 rounded-full bg-forest-800 text-butter-100 text-sm font-bold hover:bg-petal-600 hover:text-butter-100 transition-all shadow-sm border border-moss-400/50">
+                        ✦ Pesan Bunga
+                    </a>
+                </div>
+
+                <!-- Tombol Menu Mobile -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu navigasi" class="p-2.5 rounded-xl bg-butter-100/80 border border-moss-400/50 text-forest-800 hover:bg-moss-100 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dropdown Menu Mobile -->
+            <div id="mobile-menu" class="hidden md:hidden pb-5 pt-2 border-t border-moss-400/40 space-y-2">
+                <a href="#beranda" class="block px-4 py-2.5 rounded-xl text-base font-bold text-forest-800 hover:bg-butter-100">Beranda</a>
+                <a href="#katalog" class="block px-4 py-2.5 rounded-xl text-base font-bold text-forest-800 hover:bg-butter-100">Katalog & Arti Bunga</a>
+                <a href="#studio-buket" class="block px-4 py-2.5 rounded-xl text-base font-bold text-petal-600 hover:bg-butter-100">✿ Rakit Buket Custom</a>
+                <a href="#kertas-wrapping" class="block px-4 py-2.5 rounded-xl text-base font-bold text-forest-800 hover:bg-butter-100">Kertas Pembungkus</a>
+                <a href="#testimoni" class="block px-4 py-2.5 rounded-xl text-base font-bold text-forest-800 hover:bg-butter-100">Cerita Pelanggan</a>
+                <a href="#pesan" class="block mx-4 mt-3 text-center px-5 py-3 rounded-full bg-forest-800 text-butter-100 font-bold hover:bg-petal-600">✦ Pesan Sekarang</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main id="main-content" class="relative z-10">
+
+        <!-- 1. HERO SECTION (Pembuka Wajib UMKM - Aspek B2 & A1) -->
+        <section id="beranda" class="relative pt-10 pb-20 lg:pt-16 lg:pb-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Kolom Teks Hero dengan Gaya Poster Whimsical (Referensi 2) -->
+                    <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                        <!-- Lencana Speech-Bubble & Bintang ala Referensi 2 -->
+                        <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-butter-100 border-2 border-forest-800/70 text-forest-800 text-xs sm:text-sm font-bold shadow-xs">
+                            <span class="text-moss-500 text-base" aria-hidden="true">★</span>
+                            <span>Taman Bunga Dongeng & Floriografi Kurasi</span>
+                            <span class="text-petal-600 text-base" aria-hidden="true">✿</span>
+                        </div>
+
+                        <h1 class="font-whimsical text-4xl sm:text-5xl lg:text-6xl text-forest-800 leading-[1.18] whimsical-title-shadow">
+                            Merangkai Cerita di Setiap <span class="text-petal-600 underline decoration-wavy decoration-moss-500/70 underline-offset-8">Kelopak Bunga</span>
+                        </h1>
+
+                        <!-- Kotak Narasi Lembut agar Teks Sangat Terbaca di Atas Background Garis Pink -->
+                        <div class="painterly-card-butter p-5 sm:p-6 rounded-3xl max-w-2xl mx-auto lg:mx-0">
+                            <p class="text-base sm:text-lg text-forest-900 font-semibold leading-relaxed">
+                                Selamat datang di <strong class="font-serif italic text-petal-800 text-xl">Cha's Garden</strong>. Setiap tangkai bunga di kebun kami menyimpan bahasa rahasia hati. Pilih bunga favoritmu secara <strong>satuan (per tangkai)</strong> untuk sudut meja yang puitis, atau pesan <strong>rangkaian buket</strong> penuh makna untuk orang tersayang.
+                            </p>
+                        </div>
+
+                        <!-- Ajakan Bertindak (CTA) -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#studio-buket" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-forest-800 text-butter-100 font-bold hover:bg-forest-900 transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 border-2 border-moss-400/50">
+                                <span>✿ Rakit Buket Impianmu</span>
+                            </a>
+                            <a href="#katalog" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-butter-100 text-forest-800 border-2 border-forest-800 font-bold hover:bg-moss-100 transition-all text-center shadow-xs">
+                                Jelajahi 9 Arti Bunga
+                            </a>
+                        </div>
+
+                        <!-- Info Singkat dalam Pil Pastel -->
+                        <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs sm:text-sm text-forest-900 font-bold">
+                            <span class="px-3.5 py-1.5 rounded-full bg-moss-100/95 border border-moss-500/50">🌱 Bisa Beli Per Tangkai</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-petal-100/95 border border-petal-400/60">💌 Gratis Kartu Arti Bunga</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-butter-100/95 border border-butter-400/70">✨ Petik Segar Tiap Pagi</span>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Visual Hero dengan Bingkai Sulur Akrilik & Arch -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-md">
+                            <!-- Ornamen Sulur Melingkar Lukisan di Belakang Bingkai (Referensi 1) -->
+                            <svg class="absolute -top-8 -right-8 w-36 h-36 text-moss-500/80 z-20 pointer-events-none" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                                <path d="M15 95 C 25 45, 75 65, 85 35 C 95 10, 60 5, 50 25 C 42 40, 62 52, 72 40" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+                                <circle cx="92" cy="48" r="3" fill="#E8BE6B"/>
+                                <circle cx="96" cy="60" r="2.5" fill="#E8BE6B"/>
+                            </svg>
+
+                            <!-- Bingkai Ganda Pastel -->
+                            <div class="absolute -inset-3 arch-frame border-2 border-dashed border-forest-800/55 rotate-2 pointer-events-none" aria-hidden="true"></div>
+                            
+                            <div class="relative arch-frame overflow-hidden shadow-xl border-4 border-butter-100 bg-moss-100 aspect-[4/5]">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=800&q=80" 
+                                    alt="Rangkaian buket bunga mawar pink lembut dan daun eucalyptus hijau segar dari Cha's Garden" 
+                                    class="w-full h-full object-cover"
+                                    onerror="this.src='https://placehold.co/600x750/E3ECD9/264334?text=Cha%27s+Garden+Bouquet'"
+                                >
+                            </div>
+
+                            <!-- Lencana Mengambang Gaya Speech Bubble (Referensi 2) -->
+                            <div class="animate-float absolute -bottom-5 -left-2 sm:-left-6 painterly-card-butter border-2 border-forest-800 rounded-3xl p-4 shadow-lg max-w-[245px]">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-moss-500 text-base">★</span>
+                                    <p class="font-whimsical text-lg text-petal-600 leading-tight">Bahasa Floriografi</p>
+                                </div>
+                                <p class="text-xs font-semibold text-forest-900 mt-1">Setiap pesanan dilengkapi kartu ilustrasi filosofi & makna bunga pilihanmu.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. KEUNGGULAN UMKM (Isi Utama - Aspek B2) -->
+        <section id="keunggulan" class="py-16 bg-moss-100/75 backdrop-blur-xs border-y-2 border-moss-400/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="inline-block px-4 py-1 rounded-full bg-butter-100 border border-forest-800/40 text-xs font-bold uppercase tracking-widest text-petal-800">
+                        ★ Mengapa Cha's Garden? ★
+                    </span>
+                    <h2 class="font-whimsical text-3xl sm:text-4xl text-forest-800 mt-3 whimsical-title-shadow">
+                        Sentuhan Hangat dari Kebun Dongeng
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Keunggulan 1 (Kartu Buttercream) -->
+                    <article class="painterly-card-butter p-7 rounded-3xl">
+                        <div class="w-12 h-12 rounded-2xl bg-moss-100 border border-moss-500/50 text-forest-800 flex items-center justify-center mb-5" aria-hidden="true">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                        </div>
+                        <h3 class="font-whimsical text-2xl text-forest-800 mb-2">Bunga Segar Pilihan</h3>
+                        <p class="text-sm font-semibold text-forest-900/90 leading-relaxed">Dipetik langsung dari petani bunga lokal terpilih setiap pagi sehingga kelopak tetap mekar sempurna, harum, dan tahan lama.</p>
+                    </article>
+
+                    <!-- Keunggulan 2 (Kartu Pink Pastel) -->
+                    <article class="painterly-card-pink p-7 rounded-3xl">
+                        <div class="w-12 h-12 rounded-2xl bg-butter-100 border border-petal-400/60 text-petal-600 flex items-center justify-center mb-5" aria-hidden="true">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                        </div>
+                        <h3 class="font-whimsical text-2xl text-forest-800 mb-2">Fleksibel: Satuan & Buket</h3>
+                        <p class="text-sm font-semibold text-forest-900/90 leading-relaxed">Ingin beli 1 tangkai untuk menyemangati diri sendiri atau buket besar untuk wisuda? Kamu bebas menentukan sesuai anggaranmu.</p>
+                    </article>
+
+                    <!-- Keunggulan 3 (Kartu Sage Green) -->
+                    <article class="painterly-card-sage p-7 rounded-3xl">
+                        <div class="w-12 h-12 rounded-2xl bg-petal-100 border border-moss-500/50 text-forest-800 flex items-center justify-center mb-5" aria-hidden="true">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        </div>
+                        <h3 class="font-whimsical text-2xl text-forest-800 mb-2">Kartu Makna Floriografi</h3>
+                        <p class="text-sm font-semibold text-forest-900/90 leading-relaxed">Setiap pesanan disertai kartu ilustrasi pastel yang menceritakan filosofi rahasia di balik bunga pilihanmu agar pesanmu sampai ke hati.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. KATALOG INTERAKTIF, ARTI BUNGA & PILIHAN SATUAN/BUKET (Fitur Utama - Aspek B1, B2, B3) -->
+        <section id="katalog" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header Katalog -->
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="inline-block px-4 py-1 rounded-full bg-moss-100 border border-moss-500/50 text-xs font-bold uppercase tracking-widest text-forest-800">
+                        ✿ Koleksi Taman Dongeng ✿
+                    </span>
+                    <h2 class="font-whimsical text-3xl sm:text-5xl text-forest-800 mt-3 whimsical-title-shadow">
+                        Katalog Bunga & Maknanya
+                    </h2>
+                    <p class="text-forest-900 font-semibold mt-3 text-sm sm:text-base bg-butter-100/85 px-5 py-2.5 rounded-2xl inline-block border border-moss-400/40">
+                        Temukan bunga yang mewakili perasaanmu. Gunakan sakelar di bawah untuk beralih antara harga <strong>Satuan (Per Tangkai)</strong> atau <strong>Rangkaian Buket</strong>.
+                    </p>
+                </div>
+
+                <!-- Kontrol Interaktif: Toggle Mode Beli & Filter Kategori -->
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6 painterly-card-butter p-4 sm:p-5 rounded-3xl mb-10">
+                    
+                    <!-- Sakelar Satuan vs Buket -->
+                    <div class="flex items-center gap-2 bg-petal-100 p-1.5 rounded-full border-2 border-forest-800/40 shadow-xs" role="group" aria-label="Pilih format pembelian bunga">
+                        <button type="button" id="btn-mode-satuan" onclick="setPurchaseMode('satuan')" aria-pressed="true" class="px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all bg-forest-800 text-butter-100 shadow-xs">
+                            🌱 Beli Satuan (Tangkai)
+                        </button>
+                        <button type="button" id="btn-mode-buket" onclick="setPurchaseMode('buket')" aria-pressed="false" class="px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all text-forest-800 hover:bg-butter-100">
+                            💐 Rangkaian Buket
+                        </button>
+                    </div>
+
+                    <!-- Filter Kategori Makna Bunga -->
+                    <div class="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Filter kategori arti bunga">
+                        <button type="button" onclick="filterFlowers('semua')" data-filter="semua" class="filter-btn active-filter px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-petal-600 text-butter-100 border border-forest-800/30 transition-all">
+                            ★ Semua Bunga
+                        </button>
+                        <button type="button" onclick="filterFlowers('romantis')" data-filter="romantis" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-petal-100 text-forest-800 border border-moss-500/50 hover:bg-moss-100 transition-all">
+                            💕 Romantis
+                        </button>
+                        <button type="button" onclick="filterFlowers('persahabatan')" data-filter="persahabatan" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-petal-100 text-forest-800 border border-moss-500/50 hover:bg-moss-100 transition-all">
+                            🌼 Persahabatan
+                        </button>
+                        <button type="button" onclick="filterFlowers('apresiasi')" data-filter="apresiasi" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-petal-100 text-forest-800 border border-moss-500/50 hover:bg-moss-100 transition-all">
+                            🌿 Apresiasi & Semangat
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid Kartu Bunga (Dirender oleh JavaScript agar interaktif & bersih) -->
+                <div id="flower-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" aria-live="polite">
+                    <!-- Kartu bunga dimuat di sini -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3B. STUDIO INTERAKTIF: BUILD YOUR OWN BOUQUET (Visualisasi Buket Custom Live) -->
+        <section id="studio-buket" class="py-20 bg-moss-100/75 backdrop-blur-xs border-y-2 border-moss-400/50 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="inline-block px-4 py-1 rounded-full bg-butter-100 border border-forest-800/40 text-xs font-bold uppercase tracking-widest text-petal-800">
+                        ★ Studio Florist Interaktif ★
+                    </span>
+                    <h2 class="font-whimsical text-3xl sm:text-5xl text-forest-800 mt-3 whimsical-title-shadow">
+                        Rakit Buket Impianmu
+                    </h2>
+                    <p class="text-forest-900 font-semibold mt-3 text-sm sm:text-base bg-petal-100/90 px-5 py-2.5 rounded-2xl inline-block border border-petal-400/50">
+                        Pilih hingga <strong>12 tangkai bunga</strong> dan padukan dengan <strong>kertas pembungkus</strong> pilihanmu. Lihat visualisasi buketmu terangkai secara langsung!
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- PANEL KIRI: KANVAS VISUALISASI BUKET SVG LIVE -->
+                    <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
+                        <div class="painterly-card-butter rounded-[2.25rem] p-6 border-2 border-forest-800/50 shadow-xl relative overflow-hidden">
+                            <!-- Header Kanvas -->
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3.5 py-1 rounded-full bg-moss-100 border border-moss-500/50 text-xs font-bold text-forest-800">
+                                    Pratinjau Langsung
+                                </span>
+                                <span id="stem-counter-badge" class="px-3.5 py-1 rounded-full bg-petal-100 border border-petal-400/60 text-xs font-bold text-petal-800">
+                                    5 / 12 Tangkai
+                                </span>
+                            </div>
+
+                            <!-- Wadah SVG Buket Dinamis -->
+                            <div class="relative w-full aspect-[4/5] rounded-3xl border-2 border-dashed border-moss-500/50 bg-gradient-to-b from-petal-100/70 via-butter-100/60 to-moss-100/80 flex items-center justify-center overflow-hidden shadow-inner">
+                                <!-- Ornamen Bintang Dekoratif di Kanvas -->
+                                <span class="absolute top-4 left-5 text-moss-500/60 text-lg select-none" aria-hidden="true">★</span>
+                                <span class="absolute top-8 right-6 text-petal-400/70 text-base select-none" aria-hidden="true">✿</span>
+                                <span class="absolute bottom-6 left-6 text-petal-400/60 text-sm select-none" aria-hidden="true">✦</span>
+
+                                <svg id="bouquet-canvas-svg" viewBox="0 0 400 480" class="w-full h-full max-h-[440px] drop-shadow-md" role="img" aria-label="Visualisasi interaktif buket bunga custom pilihanmu">
+                                    <defs>
+                                        <!-- Pola Tekstur Kertas Renda Vintage -->
+                                        <pattern id="lacePattern" width="16" height="16" patternUnits="userSpaceOnUse">
+                                            <circle cx="8" cy="8" r="2" fill="#E8BE6B" fill-opacity="0.35"/>
+                                            <circle cx="0" cy="0" r="1.5" fill="#C44D6E" fill-opacity="0.2"/>
+                                        </pattern>
+                                        <!-- Pola Tekstur Kraft -->
+                                        <pattern id="kraftPattern" width="12" height="12" patternUnits="userSpaceOnUse">
+                                            <path d="M0 6 L12 6 M6 0 L6 12" stroke="#264334" stroke-width="0.5" stroke-opacity="0.12"/>
+                                        </pattern>
+                                    </defs>
+
+                                    <!-- Layer 1: Kertas Pembungkus Bagian Belakang (Lipatan Atas) -->
+                                    <g id="wrap-back-layer"></g>
+
+                                    <!-- Layer 2: Daun Eucalyptus & Filler Hijau Dasar -->
+                                    <g id="greenery-layer"></g>
+
+                                    <!-- Layer 3: Tangkai & Kepala Bunga Dinamis -->
+                                    <g id="flowers-stems-layer"></g>
+
+                                    <!-- Layer 4: Lipatan Kertas Pembungkus Bagian Depan (Menyelimuti Tangkai) -->
+                                    <g id="wrap-front-layer"></g>
+
+                                    <!-- Layer 5: Pita Satin & Tag Kartu Cha's Garden -->
+                                    <g id="ribbon-layer"></g>
+                                </svg>
+                            </div>
+
+                            <!-- Tombol Cepat Acak & Reset -->
+                            <div class="flex items-center gap-3 mt-4">
+                                <button type="button" onclick="randomizeBouquet()" class="flex-1 py-2.5 px-4 rounded-full bg-petal-100 border border-petal-400/70 text-petal-800 text-xs font-bold hover:bg-petal-200 transition-colors cursor-pointer">
+                                    ✨ Acak Buket Whimsical
+                                </button>
+                                <button type="button" onclick="resetBouquet()" class="py-2.5 px-4 rounded-full bg-moss-100 border border-moss-500/60 text-forest-800 text-xs font-bold hover:bg-moss-200 transition-colors cursor-pointer">
+                                    ↺ Reset
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Kartu Puisi Makna Buket Otomatis -->
+                        <div class="painterly-card-pink rounded-3xl p-5 border border-petal-400/60">
+                            <p class="text-xs font-bold uppercase tracking-wider text-petal-800 flex items-center gap-1.5">
+                                <span>💌</span> Puisi Makna Buket Custom-mu
+                            </p>
+                            <p id="custom-bouquet-poem" class="font-serif italic text-sm sm:text-base font-semibold text-forest-900 mt-2 leading-relaxed">
+                                "Perpaduan kelembutan Peony, ketulusan Edelweis, dan kasih sayang Mawar Pink yang merangkai harapan abadi."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- PANEL KANAN: KONTROL KUSTOMISASI BUNGA & KERTAS PEMBUNGKUS -->
+                    <div class="lg:col-span-7 space-y-6">
+                        
+                        <!-- LANGKAH 1: PILIH BUNGA & ATUR JUMLAH TANGKAI -->
+                        <div class="painterly-card-butter rounded-3xl p-6 sm:p-7">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-petal-800">Langkah 1</span>
+                                    <h3 class="font-whimsical text-2xl text-forest-800">Pilih Bunga & Jumlah Tangkai</h3>
+                                </div>
+                                <span class="text-xs font-bold text-forest-700 bg-moss-100 px-3 py-1 rounded-full border border-moss-400/50">
+                                    Maksimal 12 tangkai / buket
+                                </span>
+                            </div>
+
+                            <div id="builder-flower-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <!-- Daftar kontrol bunga dirender via JS -->
+                            </div>
+                        </div>
+
+                        <!-- LANGKAH 2: PILIH KERTAS PEMBUNGKUS (WRAPPING PAPER) -->
+                        <div id="kertas-wrapping" class="painterly-card-sage rounded-3xl p-6 sm:p-7">
+                            <div class="mb-4">
+                                <span class="text-xs font-bold uppercase tracking-wider text-forest-700">Langkah 2</span>
+                                <h3 class="font-whimsical text-2xl text-forest-800">Pilih Kertas Pembungkus (Wrapping Paper)</h3>
+                                <p class="text-xs font-semibold text-forest-800/85 mt-1">Setiap kertas memberikan nuansa warna & lipatan yang berbeda pada visual buketmu.</p>
+                            </div>
+
+                            <div id="wrapping-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" role="radiogroup" aria-label="Pilihan kertas pembungkus buket">
+                                <!-- Pilihan wrapping paper dirender via JS -->
+                            </div>
+                        </div>
+
+                        <!-- LANGKAH 3: RINGKASAN HARGA & KIRIM KE FORMULIR -->
+                        <div class="painterly-card-pink rounded-3xl p-6 sm:p-7 border-2 border-forest-800/50">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-moss-400/50">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-petal-800">Langkah 3 • Total Buket Custom</span>
+                                    <p id="builder-summary-text" class="text-sm font-bold text-forest-900 mt-1">
+                                        2 Peony, 2 Mawar Pink, 1 Edelweis + Blush Silk Tissue
+                                    </p>
+                                </div>
+                                <div class="sm:text-right">
+                                    <span class="block text-xs font-bold text-forest-700">Total Estimasi</span>
+                                    <span id="builder-total-price" class="font-whimsical text-3xl text-forest-900">Rp135.000</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-5 flex flex-col sm:flex-row items-center gap-3">
+                                <button type="button" onclick="sendCustomBouquetToOrder()" class="w-full py-3.5 px-6 rounded-full bg-forest-800 text-butter-100 font-bold text-sm sm:text-base hover:bg-petal-600 transition-all shadow-md cursor-pointer flex items-center justify-center gap-2">
+                                    <span>✦ Kirim Rangkaian Buket Ini ke Formulir Pesanan</span>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. FORMULIR PEMESANAN & KONTAK (Ajakan Bertindak & Kontak - Aspek B1 & B2) -->
+        <section id="pesan" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rounded-[2.5rem] overflow-hidden shadow-2xl border-2 border-forest-800/60 grid grid-cols-1 lg:grid-cols-12 bg-forest-800">
+                    
+                    <!-- Kolom Informasi Kontak & Lokasi Fiktif (Hijau Hutan Tua) -->
+                    <div class="lg:col-span-5 p-8 sm:p-12 text-butter-100 flex flex-col justify-between relative overflow-hidden">
+                        <!-- Sulur Dekoratif Halus di Kolom Gelap -->
+                        <svg class="absolute -bottom-10 -right-10 w-56 h-56 text-moss-400/20 pointer-events-none" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                            <path d="M20 180 C 50 100, 130 130, 150 70 C 165 30, 115 10, 95 40" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+                        </svg>
+
+                        <div class="space-y-6 relative z-10">
+                            <span class="inline-block px-4 py-1 rounded-full bg-petal-600/30 border border-petal-300/50 text-petal-100 text-xs font-bold tracking-wider uppercase">
+                                ★ Kunjungi & Hubungi Kami
+                            </span>
+                            <h2 class="font-whimsical text-3xl sm:text-4xl text-butter-100 leading-tight">
+                                Siap Merangkai Bunga Pilihanmu?
+                            </h2>
+                            <p class="text-moss-100 text-sm font-medium leading-relaxed">
+                                Isi formulir pemesanan di samping untuk memesan bunga satuan maupun buket. Tim florist Cha's Garden akan segera menyiapkan rangkaian terbaikmu.
+                            </p>
+
+                            <div class="space-y-4 pt-4 text-sm">
+                                <div class="flex items-start gap-3">
+                                    <span class="text-petal-300 mt-0.5" aria-hidden="true">📍</span>
+                                    <div>
+                                        <p class="font-bold text-butter-100">Studio Cha's Garden (Fiktif)</p>
+                                        <p class="text-moss-200">Jl. Taman Melati No. 14, Distrik Botani, Bandung</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <span class="text-petal-300 mt-0.5" aria-hidden="true">🕒</span>
+                                    <div>
+                                        <p class="font-bold text-butter-100">Jam Operasional</p>
+                                        <p class="text-moss-200">Senin – Minggu: 08.00 – 20.00 WIB</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <span class="text-petal-300 mt-0.5" aria-hidden="true">✉️</span>
+                                    <div>
+                                        <p class="font-bold text-butter-100">Surel & Media Sosial</p>
+                                        <p class="text-moss-200">halo@chasgarden.id • @chasgarden.florist</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Catatan Paket Harga Singkat -->
+                        <div class="mt-10 p-5 rounded-2xl bg-forest-900/75 border border-moss-400/40 relative z-10">
+                            <p class="font-whimsical text-lg text-petal-200">Info Paket & Harga:</p>
+                            <ul class="text-xs text-moss-100 space-y-1.5 mt-2 font-medium">
+                                <li>• <strong>Beli Satuan:</strong> Mulai Rp18.000/tangkai (termasuk pelindung & kartu arti bunga).</li>
+                                <li>• <strong>Rangkaian Buket:</strong> Mulai Rp85.000 (isi 5–7 tangkai + daun eucalyptus + wrapping pastel).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Formulir Pemesanan Interaktif (Latar Buttercream Pastel - Rapi & Responsif di Desktop) -->
+                    <div class="lg:col-span-7 p-8 sm:p-12 painterly-card-butter flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-whimsical text-2xl sm:text-3xl text-forest-800 mb-6">Formulir Pemesanan Bunga</h3>
+                            
+                            <form id="order-form" class="space-y-4" novalidate>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <!-- Nama Pemesan -->
+                                    <div>
+                                        <label for="customer-name" class="block text-xs font-bold text-forest-900 mb-1">Nama Pemesan <span class="text-petal-600">*</span></label>
+                                        <input type="text" id="customer-name" name="customerName" required placeholder="Contoh: Clara Wijaya" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-moss-400/60 bg-petal-100/70 text-forest-900 font-semibold placeholder:text-forest-700/50 text-sm focus:border-forest-800 focus:bg-petal-100">
+                                    </div>
+
+                                    <!-- Pilih Bunga -->
+                                    <div>
+                                        <label for="flower-select" class="block text-xs font-bold text-forest-900 mb-1">Pilih Jenis Bunga <span class="text-petal-600">*</span></label>
+                                        <select id="flower-select" name="flowerSelect" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-moss-400/60 bg-petal-100/70 text-forest-900 font-semibold text-sm focus:border-forest-800 focus:bg-petal-100">
+                                            <!-- Opsi diisi otomatis dari data bunga -->
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <!-- Format Pembelian -->
+                                    <div>
+                                        <label for="format-select" class="block text-xs font-bold text-forest-900 mb-1">Format Pembelian <span class="text-petal-600">*</span></label>
+                                        <select id="format-select" name="formatSelect" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-moss-400/60 bg-petal-100/70 text-forest-900 font-semibold text-sm focus:border-forest-800 focus:bg-petal-100">
+                                            <option value="satuan">Beli Satuan (Per Tangkai)</option>
+                                            <option value="buket">Rangkaian Buket Katalog</option>
+                                            <option value="custom">Buket Custom (Studio Rakit Sendiri)</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Jumlah -->
+                                    <div>
+                                        <label for="quantity-input" class="block text-xs font-bold text-forest-900 mb-1">Jumlah (Tangkai/Buket) <span class="text-petal-600">*</span></label>
+                                        <input type="number" id="quantity-input" name="quantity" min="1" max="50" value="1" required class="w-full px-3.5 py-2.5 rounded-xl border-2 border-moss-400/60 bg-petal-100/70 text-forest-900 font-semibold text-sm focus:border-forest-800 focus:bg-petal-100">
+                                    </div>
+                                </div>
+
+                                <!-- Kotak Rincian Buket Custom (Muncul saat memilih Buket Custom) -->
+                                <div id="custom-order-box" class="hidden p-3.5 rounded-2xl bg-petal-100/90 border-2 border-petal-400/70 space-y-1">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-petal-800">✿ Rincian Buket Custom Pilihanmu:</span>
+                                        <a href="#studio-buket" class="text-[11px] font-bold text-forest-800 underline hover:text-petal-600">Ubah di Studio</a>
+                                    </div>
+                                    <p id="custom-order-detail-text" class="text-xs font-bold text-forest-900"></p>
+                                </div>
+
+                                <!-- Estimasi Harga Real-Time -->
+                                <div class="p-3.5 rounded-2xl bg-moss-100/90 border-2 border-moss-500/50 flex items-center justify-between">
+                                    <span class="text-xs sm:text-sm font-bold text-forest-900">Estimasi Total Harga:</span>
+                                    <span id="estimated-price" class="font-whimsical text-2xl text-petal-600">Rp20.000</span>
+                                </div>
+
+                                <!-- Ucapan di Kartu -->
+                                <div>
+                                    <label for="card-message" class="block text-xs font-bold text-forest-900 mb-1">Pesan untuk Kartu Ucapan (Opsional)</label>
+                                    <textarea id="card-message" name="cardMessage" rows="3" placeholder="Tuliskan pesan manis yang ingin disematkan bersama kartu arti bunga..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-moss-400/60 bg-petal-100/70 text-forest-900 font-semibold placeholder:text-forest-700/50 text-sm focus:border-forest-800 focus:bg-petal-100 resize-none"></textarea>
+                                </div>
+
+                                <!-- Pesan Error Validasi -->
+                                <p id="form-error" class="hidden text-xs font-bold text-petal-800 bg-petal-200 border border-petal-400 px-3.5 py-2 rounded-xl" role="alert"></p>
+
+                                <!-- Tombol Submit -->
+                                <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-petal-600 text-butter-100 font-bold text-sm hover:bg-forest-800 transition-all shadow-md cursor-pointer border-2 border-forest-800/30">
+                                    ✦ Kirim Pesanan ke Cha's Garden
+                                </button>
+                            </form>
+
+                            <!-- Kotak Konfirmasi Pesanan Berhasil -->
+                            <div id="order-confirmation" class="hidden mt-6 p-6 rounded-2xl bg-moss-100 border-2 border-forest-800/50 text-forest-900" role="status" aria-live="polite">
+                                <div class="flex items-start gap-3">
+                                    <span class="text-2xl" aria-hidden="true">🌷</span>
+                                    <div class="space-y-2 w-full">
+                                        <h4 class="font-whimsical text-2xl text-forest-800">Pesanan Berhasil Dicatat!</h4>
+                                        <p id="confirmation-details" class="text-xs font-semibold leading-relaxed"></p>
+                                        <button type="button" onclick="resetOrderForm()" class="mt-2 inline-block text-xs font-bold uppercase tracking-wider text-petal-600 hover:underline cursor-pointer">
+                                            + Buat Pesanan Baru
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL DETAIL ARTI BUNGA (Interaktif & Aksesibel - Latar Pastel Buttercream) -->
+    <div id="flower-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-forest-900/65 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="painterly-card-butter rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-forest-800">
+            <div class="relative h-56 bg-moss-100 flex items-center justify-center overflow-hidden border-b border-moss-400/40">
+                <svg id="modal-svg" viewBox="-50 -50 100 100" class="w-40 h-40 drop-shadow-md"></svg>
+                <button type="button" id="close-modal-btn" aria-label="Tutup jendela detail bunga" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-butter-100 border-2 border-forest-800 text-forest-800 hover:bg-petal-600 hover:text-butter-100 flex items-center justify-center font-bold shadow-md transition-colors cursor-pointer">
+                    ✕
+                </button>
+                <span id="modal-category-badge" class="absolute bottom-4 left-4 px-3.5 py-1 rounded-full bg-butter-100/95 border border-forest-800/40 text-forest-800 text-xs font-bold shadow-xs"></span>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-4">
+                <div>
+                    <p id="modal-latin" class="text-xs italic font-semibold text-forest-700"></p>
+                    <h3 id="modal-title" class="font-whimsical text-3xl text-forest-800"></h3>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-petal-100/90 border border-petal-400/60">
+                    <p class="text-xs font-bold uppercase tracking-wider text-petal-800 mb-1">★ Makna & Bahasa Bunga (Floriography)</p>
+                    <p id="modal-meaning-short" class="font-serif italic text-xl font-bold text-forest-900"></p>
+                    <p id="modal-meaning-desc" class="text-sm font-medium text-forest-900/90 mt-1.5 leading-relaxed"></p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                    <div class="p-3 rounded-xl bg-moss-100/90 border border-moss-500/40 text-center">
+                        <span class="block text-xs font-bold text-forest-700">Harga Satuan</span>
+                        <span id="modal-price-satuan" class="font-bold text-forest-900 text-base"></span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-moss-100/90 border border-moss-500/40 text-center">
+                        <span class="block text-xs font-bold text-forest-700">Harga Buket</span>
+                        <span id="modal-price-buket" class="font-bold text-petal-600 text-base"></span>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                    <button type="button" id="modal-select-satuan" class="flex-1 py-3 px-4 rounded-full bg-forest-800 text-butter-100 text-sm font-bold hover:bg-forest-900 transition-colors cursor-pointer">
+                        Pilih Beli Satuan
+                    </button>
+                    <button type="button" id="modal-select-buket" class="flex-1 py-3 px-4 rounded-full bg-petal-600 text-butter-100 text-sm font-bold hover:bg-petal-800 transition-colors cursor-pointer">
+                        Pilih Rangkaian Buket
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER (Penutup Wajib - Aspek B2 & B4) -->
+    <footer class="bg-forest-900 text-moss-100 py-12 border-t-2 border-moss-500/50 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <span class="font-whimsical text-2xl sm:text-3xl text-butter-100">Cha's Garden</span>
+                <p class="text-xs text-moss-200 mt-1 font-medium">Merangkai cerita, ketulusan, dan keindahan taman dongeng di setiap kelopak.</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-6 text-xs font-bold">
+                <a href="#beranda" class="hover:text-petal-300 transition-colors">Beranda</a>
+                <a href="#keunggulan" class="hover:text-petal-300 transition-colors">Keunggulan</a>
+                <a href="#katalog" class="hover:text-petal-300 transition-colors">Katalog & Arti Bunga</a>
+                <a href="#pesan" class="hover:text-petal-300 transition-colors">Pesan</a>
+            </div>
+
+            <div class="text-center md:text-right text-xs text-moss-200/85 font-medium">
+                <p>&copy; 2026 Cha's Garden. Seluruh Hak Cipta Dilindungi.</p>
+                <p class="mt-1">Proyek UMKM Website — Ujian Praktik Informatika Kelas XII</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT INTERAKTIF (Bersih, Terstruktur & Bebas Galat - Aspek B1) -->
+    <script>
+        // Data Katalog 9 Bunga Cha's Garden dengan Ilustrasi SVG Botanikal Akurat & Khas
+        const flowersData = [
+            {
+                id: 'peony',
+                name: 'Peony',
+                latin: 'Paeonia lactiflora',
+                category: 'romantis',
+                categoryLabel: '💕 Romantis',
+                cardTheme: 'painterly-card-butter',
+                meaningShort: 'Kemakmuran, Kehormatan & Romansa Mekar',
+                meaningDesc: 'Dikenal sebagai ratu bunga taman, Peony memiliki kelopak berlapis tebal yang sangat romantis dan magis. Melambangkan doa kemakmuran, kehormatan, dan romansa yang sedang mekar penuh.',
+                priceSatuan: 35000,
+                priceBuket: 185000,
+                bouquetDetail: '5 tangkai Peony Pilihan + Eucalyptus Silver',
+                svgType: 'peony',
+                primaryColor: '#F18AA8',
+                secondaryColor: '#FAD2DD',
+                centerColor: '#E8BE6B'
+            },
+            {
+                id: 'edelweis',
+                name: 'Edelweis',
+                latin: 'Leontopodium nivale',
+                category: 'romantis',
+                categoryLabel: '💕 Romantis & Abadi',
+                cardTheme: 'painterly-card-sage',
+                meaningShort: 'Keabadian Cinta, Ketulusan & Keberanian',
+                meaningDesc: 'Bunga pegunungan berbintang lembut yang melambangkan cinta abadi, kesetiaan yang tak lekang oleh waktu, serta ketulusan perjuangan untuk orang terkasih.',
+                priceSatuan: 25000,
+                priceBuket: 135000,
+                bouquetDetail: '7 tangkai Edelweis Budidaya + Dried Foliage',
+                svgType: 'edelweis',
+                primaryColor: '#FFFDF5',
+                secondaryColor: '#E3ECD9',
+                centerColor: '#D9A74A'
+            },
+            {
+                id: 'calla-lily',
+                name: 'Calla Lily',
+                latin: 'Zantedeschia aethiopica',
+                category: 'apresiasi',
+                categoryLabel: '🌿 Apresiasi & Anggun',
+                cardTheme: 'painterly-card-pink',
+                meaningShort: 'Keanggunan Sejati & Awal Babak Baru',
+                meaningDesc: 'Dengan bentuk kelopak terompet melengkung yang memukau, Calla Lily melambangkan keanggunan sejati, kemurnian hati, dan ucapan selamat atas awal babak baru yang indah.',
+                priceSatuan: 32000,
+                priceBuket: 165000,
+                bouquetDetail: '6 tangkai Calla Lily + Daun Ruscus Hijau',
+                svgType: 'calla',
+                primaryColor: '#FFF8EB',
+                secondaryColor: '#F3D1DC',
+                centerColor: '#E6B44C'
+            },
+            {
+                id: 'lily',
+                name: 'Lily',
+                latin: 'Lilium candidum',
+                category: 'persahabatan',
+                categoryLabel: '🌼 Persahabatan & Tulus',
+                cardTheme: 'painterly-card-butter',
+                meaningShort: 'Kesetiaan, Ketenangan & Kasih Tulus',
+                meaningDesc: 'Bunga Lily bermahkota enam bintang yang harum melambangkan ketenangan jiwa, penghormatan yang mendalam, serta kasih sayang yang tulus kepada sahabat maupun keluarga.',
+                priceSatuan: 28000,
+                priceBuket: 145000,
+                bouquetDetail: '5 tangkai Lily Harum + Eucalyptus Hijau',
+                svgType: 'lily',
+                primaryColor: '#FBE4EC',
+                secondaryColor: '#E47E9A',
+                centerColor: '#C99635'
+            },
+            {
+                id: 'mawar-pink',
+                name: 'Mawar Merah Muda',
+                latin: 'Rosa rubiginosa',
+                category: 'romantis',
+                categoryLabel: '💕 Romantis',
+                cardTheme: 'painterly-card-pink',
+                meaningShort: 'Kasih Sayang Lembut & Kekaguman',
+                meaningDesc: 'Mawar merah muda melambangkan rasa syukur, kelembutan hati, dan kekaguman yang manis. Cocok untuk mengungkapkan perhatian hangat kepada pasangan maupun ibu.',
+                priceSatuan: 20000,
+                priceBuket: 95000,
+                bouquetDetail: '7 tangkai Mawar Pink + Baby’s Breath + Eucalyptus',
+                svgType: 'rose',
+                primaryColor: '#E47E9A',
+                secondaryColor: '#F7C6D2',
+                centerColor: '#B83B5E'
+            },
+            {
+                id: 'tulip-pastel',
+                name: 'Tulip Pastel Blush',
+                latin: 'Tulipa gesneriana',
+                category: 'persahabatan',
+                categoryLabel: '🌼 Persahabatan',
+                cardTheme: 'painterly-card-sage',
+                meaningShort: 'Kehangatan, Harapan & Persahabatan',
+                meaningDesc: 'Dalam tradisi floriografi, tulip pastel melambangkan kepedulian yang hangat, harapan baik, dan keceriaan. Bentuk kelopaknya yang sederhana memberikan kesan puitis.',
+                priceSatuan: 28000,
+                priceBuket: 135000,
+                bouquetDetail: '5 tangkai Tulip Impor + Wrapping Pastel Pink',
+                svgType: 'tulip',
+                primaryColor: '#F497B2',
+                secondaryColor: '#FDE2E9',
+                centerColor: '#6B8E55'
+            },
+            {
+                id: 'babys-breath',
+                name: 'Lavender Mist',
+                latin: 'Lavandula angustifolia',
+                category: 'apresiasi',
+                categoryLabel: '🌿 Apresiasi & Ketenangan',
+                cardTheme: 'painterly-card-pink',
+                meaningShort: 'Ketenangan Jiwa, Kesetiaan & Keanggunan',
+                meaningDesc: 'Aroma lavender yang menenangkan melambangkan kedamaian batin, kemurnian pikiran, serta bentuk apresiasi yang anggun untuk menghargai seseorang yang istimewa.',
+                priceSatuan: 18000,
+                priceBuket: 85000,
+                bouquetDetail: '1 ikat Lavender Ungu Segar + Pita Satin',
+                svgType: 'babysbreath',
+                primaryColor: '#C8B8DB',
+                secondaryColor: '#E5DCF0',
+                centerColor: '#7E659E'
+            },
+            {
+                id: 'bunga-matahari',
+                name: 'Bunga Matahari',
+                latin: 'Helianthus annuus',
+                category: 'apresiasi',
+                categoryLabel: '🌿 Apresiasi & Semangat',
+                cardTheme: 'painterly-card-butter',
+                meaningShort: 'Semangat Ceria, Optimisme & Kesetiaan',
+                meaningDesc: 'Selalu menghadap cahaya mentari, bunga ini membawa energi positif, kebahagiaan hangat, dan dukungan penuh bagi sahabat yang merayakan kelulusan atau pencapaian baru.',
+                priceSatuan: 24000,
+                priceBuket: 115000,
+                bouquetDetail: '4 tangkai Bunga Matahari + Daun Hijau Segar',
+                svgType: 'sunflower',
+                primaryColor: '#F2BE42',
+                secondaryColor: '#FBE082',
+                centerColor: '#4A3525'
+            },
+            {
+                id: 'daisy',
+                name: 'Daisy',
+                latin: 'Bellis perennis',
+                category: 'persahabatan',
+                categoryLabel: '🌼 Persahabatan',
+                cardTheme: 'painterly-card-sage',
+                meaningShort: 'Ketulusan Hati & Keceriaan Sederhana',
+                meaningDesc: 'Daisy melambangkan kebahagiaan dalam hal-hal sederhana, ketulusan niat, dan persahabatan murni yang selalu menghadirkan senyum di hari-hari biasa.',
+                priceSatuan: 18000,
+                priceBuket: 85000,
+                bouquetDetail: '8 tangkai Daisy Putih + Pita Pastel',
+                svgType: 'daisy',
+                primaryColor: '#FFFDF7',
+                secondaryColor: '#FBE0E6',
+                centerColor: '#E6B43C'
+            }
+        ];
+
+        // Data Pilihan Kertas Pembungkus (Wrapping Paper)
+        const wrappingPapers = [
+            {
+                id: 'blush-silk',
+                name: 'Blush Silk Tissue',
+                desc: 'Kertas tisu sutra pink lembut yang manis & romantis',
+                price: 0,
+                backColor: '#F3B6C6',
+                frontColor: '#FBE0E6',
+                foldShadow: '#E48FA6',
+                strokeColor: '#C44D6E',
+                ribbonColor: '#2E523F',
+                pattern: 'none'
+            },
+            {
+                id: 'sage-kraft',
+                name: 'Sage Botanical Kraft',
+                desc: 'Kertas kraft hijau lumut alami dengan nuansa taman',
+                price: 10000,
+                backColor: '#98B484',
+                frontColor: '#CEDEC0',
+                foldShadow: '#7A9966',
+                strokeColor: '#264334',
+                ribbonColor: '#C44D6E',
+                pattern: 'url(#kraftPattern)'
+            },
+            {
+                id: 'buttercream-lace',
+                name: 'Buttercream Lace',
+                desc: 'Kertas krem mentega dengan motif renda vintage',
+                price: 15000,
+                backColor: '#EED39B',
+                frontColor: '#FDF1D6',
+                foldShadow: '#DFBE7B',
+                strokeColor: '#8A6728',
+                ribbonColor: '#6B8E55',
+                pattern: 'url(#lacePattern)'
+            },
+            {
+                id: 'lavender-mist',
+                name: 'Lavender Mist Cellophane',
+                desc: 'Kertas ungu pastel berkilau dengan tepi emas lembut',
+                price: 15000,
+                backColor: '#C8B8DB',
+                frontColor: '#E5DCF0',
+                foldShadow: '#AF9BC7',
+                strokeColor: '#5D4975',
+                ribbonColor: '#C44D6E',
+                pattern: 'none'
+            },
+            {
+                id: 'midnight-forest',
+                name: 'Midnight Forest Velvet',
+                desc: 'Kertas hijau hutan tua mewah yang membuat warna bunga menyala',
+                price: 20000,
+                backColor: '#1A3024',
+                frontColor: '#2E523F',
+                foldShadow: '#15271D',
+                strokeColor: '#E8BE6B',
+                ribbonColor: '#F1A6B9',
+                pattern: 'none'
+            }
+        ];
+
+        // State Aplikasi & Studio Buket Custom
+        let currentMode = 'satuan';
+        let currentFilter = 'semua';
+        const MAX_STEMS = 12;
+
+        let customBouquetStems = {
+            'peony': 2,
+            'mawar-pink': 2,
+            'edelweis': 1
+        };
+        let selectedWrapId = 'blush-silk';
+        let activeCustomOrderData = null;
+
+        function formatRupiah(angka) {
+            return 'Rp' + angka.toLocaleString('id-ID');
+        }
+
+        // Generator Ikon SVG Botanikal Khas untuk Setiap Jenis Bunga (9 Jenis Bunga Sempurna)
+        function getFlowerHeadSVG(flower, x, y, scale = 1, angle = 0) {
+            const p = flower.primaryColor;
+            const s = flower.secondaryColor;
+            const c = flower.centerColor;
+            const transform = `translate(${x}, ${y}) rotate(${angle}) scale(${scale})`;
+
+            switch (flower.svgType) {
+                case 'peony':
+                    return `<g transform="${transform}">
+                        <circle cx="0" cy="0" r="24" fill="${s}" stroke="#264334" stroke-width="1.2"/>
+                        <path d="M-18 -8 C-24 -22, -4 -26, 0 -14 C4 -26, 24 -22, 18 -8 C26 2, 16 20, 0 16 C-16 20, -26 2, -18 -8 Z" fill="${p}" stroke="#264334" stroke-width="1.1"/>
+                        <path d="M-11 -4 C-14 -14, -2 -16, 0 -8 C2 -16, 14 -14, 11 -4 C15 3, 9 12, 0 9 C-9 12, -15 3, -11 -4 Z" fill="${s}" opacity="0.85"/>
+                        <circle cx="0" cy="0" r="5" fill="${c}"/>
+                    </g>`;
+                case 'edelweis':
+                    return `<g transform="${transform}">
+                        <g stroke="#537240" stroke-width="1">
+                            <ellipse cx="0" cy="-14" rx="5" ry="12" fill="${p}" transform="rotate(0)"/>
+                            <ellipse cx="0" cy="-14" rx="5" ry="12" fill="${p}" transform="rotate(45)"/>
+                            <ellipse cx="0" cy="-14" rx="5" ry="12" fill="${p}" transform="rotate(90)"/>
+                            <ellipse cx="0" cy="-14" rx="5" ry="12" fill="${p}" transform="rotate(135)"/>
+                            <ellipse cx="0" cy="-14" rx="5" ry="12" fill="${p}" transform="rotate(180)"/>
+                            <ellipse cx="0" cy="-14" rx="5" ry="12" fill="${p}" transform="rotate(225)"/>
+                            <ellipse cx="0" cy="-14" rx="5" ry="12" fill="${p}" transform="rotate(270)"/>
+                            <ellipse cx="0" cy="-14" rx="5" ry="12" fill="${p}" transform="rotate(315)"/>
+                        </g>
+                        <circle cx="-3" cy="-2" r="3.2" fill="${c}"/>
+                        <circle cx="3" cy="-2" r="3.2" fill="${c}"/>
+                        <circle cx="0" cy="3" r="3.5" fill="${c}"/>
+                    </g>`;
+                case 'calla':
+                    return `<g transform="${transform}">
+                        <path d="M0 22 C-18 14, -20 -12, 0 -24 C8 -16, 22 -8, 14 10 C10 18, 4 21, 0 22 Z" fill="${p}" stroke="#264334" stroke-width="1.3"/>
+                        <path d="M-4 14 C-10 4, -8 -10, 0 -18 C4 -10, 8 2, 2 14 Z" fill="${s}" opacity="0.75"/>
+                        <line x1="0" y1="10" x2="0" y2="-11" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/>
+                    </g>`;
+                case 'lily':
+                    return `<g transform="${transform}">
+                        <g stroke="#264334" stroke-width="1.1">
+                            <path d="M0 0 C-7 -12, -5 -24, 0 -27 C5 -24, 7 -12, 0 0 Z" fill="${p}" transform="rotate(0)"/>
+                            <path d="M0 0 C-7 -12, -5 -24, 0 -27 C5 -24, 7 -12, 0 0 Z" fill="${p}" transform="rotate(60)"/>
+                            <path d="M0 0 C-7 -12, -5 -24, 0 -27 C5 -24, 7 -12, 0 0 Z" fill="${p}" transform="rotate(120)"/>
+                            <path d="M0 0 C-7 -12, -5 -24, 0 -27 C5 -24, 7 -12, 0 0 Z" fill="${p}" transform="rotate(180)"/>
+                            <path d="M0 0 C-7 -12, -5 -24, 0 -27 C5 -24, 7 -12, 0 0 Z" fill="${p}" transform="rotate(240)"/>
+                            <path d="M0 0 C-7 -12, -5 -24, 0 -27 C5 -24, 7 -12, 0 0 Z" fill="${p}" transform="rotate(300)"/>
+                        </g>
+                        <circle cx="0" cy="0" r="4" fill="${s}"/>
+                        <circle cx="-4" cy="-5" r="1.6" fill="${c}"/>
+                        <circle cx="4" cy="-5" r="1.6" fill="${c}"/>
+                        <circle cx="0" cy="6" r="1.6" fill="${c}"/>
+                    </g>`;
+                case 'rose':
+                    return `<g transform="${transform}">
+                        <circle cx="0" cy="0" r="20" fill="${p}" stroke="#264334" stroke-width="1.2"/>
+                        <path d="M-12 -6 C-8 -16, 8 -16, 12 -6 C16 4, 8 14, 0 14 C-8 14, -16 4, -12 -6 Z" fill="${s}" stroke="${c}" stroke-width="1.2"/>
+                        <path d="M-6 -2 C-4 -8, 4 -8, 6 -2 C7 3, 3 7, 0 7 C-3 7, -7 3, -6 -2 Z" fill="${p}" stroke="${c}" stroke-width="1.2"/>
+                        <circle cx="0" cy="0" r="2.5" fill="${c}"/>
+                    </g>`;
+                case 'tulip':
+                    return `<g transform="${transform}">
+                        <path d="M-14 -14 C-14 -22, -6 -22, -4 -12 L0 -22 L4 -12 C6 -22, 14 -22, 14 -14 C16 4, 10 18, 0 18 C-10 18, -16 4, -14 -14 Z" fill="${p}" stroke="#264334" stroke-width="1.2"/>
+                        <path d="M-6 -12 L0 -22 L6 -12 C7 2, 4 15, 0 16 C-4 15, -7 2, -6 -12 Z" fill="${s}" opacity="0.75"/>
+                    </g>`;
+                case 'babysbreath':
+                    return `<g transform="${transform}">
+                        <path d="M0 16 L-10 -6 M0 16 L10 -6 M0 16 L0 -14" stroke="#6B8E55" stroke-width="1.8" stroke-linecap="round"/>
+                        <circle cx="-11" cy="-8" r="5" fill="${p}" stroke="#264334" stroke-width="0.9"/>
+                        <circle cx="11" cy="-8" r="5" fill="${p}" stroke="#264334" stroke-width="0.9"/>
+                        <circle cx="0" cy="-16" r="5.5" fill="${p}" stroke="#264334" stroke-width="0.9"/>
+                        <circle cx="-5" cy="-2" r="4.5" fill="${s}" stroke="#264334" stroke-width="0.9"/>
+                        <circle cx="6" cy="-1" r="4.5" fill="${s}" stroke="#264334" stroke-width="0.9"/>
+                        <circle cx="0" cy="-16" r="1.5" fill="${c}"/>
+                    </g>`;
+                case 'sunflower':
+                    return `<g transform="${transform}">
+                        <g fill="${p}" stroke="#264334" stroke-width="0.9">
+                            <ellipse cx="0" cy="-16" rx="4.5" ry="10" transform="rotate(0)"/>
+                            <ellipse cx="0" cy="-16" rx="4.5" ry="10" transform="rotate(30)"/>
+                            <ellipse cx="0" cy="-16" rx="4.5" ry="10" transform="rotate(60)"/>
+                            <ellipse cx="0" cy="-16" rx="4.5" ry="10" transform="rotate(90)"/>
+                            <ellipse cx="0" cy="-16" rx="4.5" ry="10" transform="rotate(120)"/>
+                            <ellipse cx="0" cy="-16" rx="4.5" ry="10" transform="rotate(150)"/>
+                            <ellipse cx="0" cy="-16" rx="4.5" ry="10" transform="rotate(180)"/>
+                            <ellipse cx="0" cy="-16" rx="4.5" ry="10" transform="rotate(210)"/>
+                            <ellipse cx="0" cy="-16" rx="4.5" ry="10" transform="rotate(240)"/>
+                            <ellipse cx="0" cy="-16" rx="4.5" ry="10" transform="rotate(270)"/>
+                            <ellipse cx="0" cy="-16" rx="4.5" ry="10" transform="rotate(300)"/>
+                            <ellipse cx="0" cy="-16" rx="4.5" ry="10" transform="rotate(330)"/>
+                        </g>
+                        <circle cx="0" cy="0" r="10" fill="${c}" stroke="#264334" stroke-width="1.2"/>
+                    </g>`;
+                case 'daisy':
+                default:
+                    return `<g transform="${transform}">
+                        <g fill="${p}" stroke="#264334" stroke-width="0.9">
+                            <ellipse cx="0" cy="-14" rx="4.2" ry="9" transform="rotate(0)"/>
+                            <ellipse cx="0" cy="-14" rx="4.2" ry="9" transform="rotate(36)"/>
+                            <ellipse cx="0" cy="-14" rx="4.2" ry="9" transform="rotate(72)"/>
+                            <ellipse cx="0" cy="-14" rx="4.2" ry="9" transform="rotate(108)"/>
+                            <ellipse cx="0" cy="-14" rx="4.2" ry="9" transform="rotate(144)"/>
+                            <ellipse cx="0" cy="-14" rx="4.2" ry="9" transform="rotate(180)"/>
+                            <ellipse cx="0" cy="-14" rx="4.2" ry="9" transform="rotate(216)"/>
+                            <ellipse cx="0" cy="-14" rx="4.2" ry="9" transform="rotate(252)"/>
+                            <ellipse cx="0" cy="-14" rx="4.2" ry="9" transform="rotate(288)"/>
+                            <ellipse cx="0" cy="-14" rx="4.2" ry="9" transform="rotate(324)"/>
+                        </g>
+                        <circle cx="0" cy="0" r="7.5" fill="${c}" stroke="#264334" stroke-width="1.1"/>
+                    </g>`;
+            }
+        }
+
+        // Render Katalog Bunga dengan Ilustrasi Vektor SVG Botanikal Whimsical yang Akurat
+        function renderFlowers() {
+            const grid = document.getElementById('flower-grid');
+            grid.innerHTML = '';
+
+            const filtered = currentFilter === 'semua' 
+                ? flowersData 
+                : flowersData.filter(f => f.category === currentFilter);
+
+            filtered.forEach(flower => {
+                const price = currentMode === 'satuan' ? flower.priceSatuan : flower.priceBuket;
+                const unitLabel = currentMode === 'satuan' ? '/ tangkai' : '/ buket';
+                const extraInfo = currentMode === 'satuan' 
+                    ? 'Termasuk sleeve pelindung & kartu arti bunga' 
+                    : flower.bouquetDetail;
+
+                const card = document.createElement('article');
+                card.className = `flower-card ${flower.cardTheme} rounded-3xl overflow-hidden flex flex-col justify-between`;
+                card.innerHTML = `
+                    <div>
+                        <!-- Area Ilustrasi Vektor SVG Botanikal (Pengganti Foto) -->
+                        <div class="relative h-56 bg-gradient-to-b from-moss-100/90 via-butter-100/60 to-petal-100/80 flex items-center justify-center overflow-hidden border-b border-moss-400/40">
+                            <!-- Dekorasi Bintang & Sulur Halus di Latar Kartu -->
+                            <span class="absolute top-3 left-4 text-moss-500/50 text-sm" aria-hidden="true">★</span>
+                            <span class="absolute top-5 right-5 text-petal-400/60 text-xs" aria-hidden="true">✿</span>
+                            <span class="absolute bottom-4 left-6 text-petal-400/50 text-xs" aria-hidden="true">✦</span>
+
+                            <!-- Vektor Bunga Utama dengan Batang & Daun -->
+                            <svg viewBox="-60 -60 120 120" class="w-40 h-40 drop-shadow-md hover:scale-110 transition-transform duration-500" role="img" aria-label="Ilustrasi botani ${flower.name}">
+                                <!-- Tangkai & Daun -->
+                                <path d="M0 55 Q10 20 0 -5" stroke="#537240" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                                <path d="M-2 25 Q-20 15 -12 5 Q-4 10 -2 25 Z" fill="#8AA874" stroke="#264334" stroke-width="1.2"/>
+                                <path d="M2 35 Q22 25 15 15 Q8 20 2 35 Z" fill="#6B8E55" stroke="#264334" stroke-width="1.2"/>
+                                <!-- Kepala Bunga -->
+                                ${getFlowerHeadSVG(flower, 0, -14, 1.35, 0)}
+                            </svg>
+
+                            <span class="absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full bg-butter-100/95 border border-forest-800/35 text-forest-800 text-xs font-bold shadow-xs">
+                                ${flower.categoryLabel}
+                            </span>
+                        </div>
+
+                        <div class="p-6 space-y-3">
+                            <div>
+                                <span class="text-xs italic font-semibold text-forest-700 block">${flower.latin}</span>
+                                <h3 class="font-whimsical text-2xl text-forest-800">${flower.name}</h3>
+                            </div>
+
+                            <!-- Sorotan Arti Bunga -->
+                            <div class="p-3.5 rounded-2xl bg-butter-100/85 border border-moss-500/40">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-petal-800 block">★ Arti Bunga:</span>
+                                <p class="text-sm font-bold text-forest-900 mt-0.5">"${flower.meaningShort}"</p>
+                            </div>
+
+                            <p class="text-xs font-semibold text-forest-800/90 leading-relaxed">
+                                ${extraInfo}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-3 space-y-3 border-t border-moss-400/40 mt-2">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="font-whimsical text-2xl text-forest-900">${formatRupiah(price)}</span>
+                                <span class="text-xs text-forest-700 font-bold">${unitLabel}</span>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="openFlowerModal('${flower.id}')" class="px-3.5 py-2 rounded-full bg-butter-100 border border-forest-800/45 text-forest-800 text-xs font-bold hover:bg-moss-100 transition-colors cursor-pointer">
+                                    Arti Lengkap
+                                </button>
+                                <button type="button" onclick="quickOrder('${flower.id}', '${currentMode}')" class="px-4 py-2 rounded-full bg-forest-800 text-butter-100 text-xs font-bold hover:bg-petal-600 transition-colors cursor-pointer">
+                                    Pesan
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Cepat Tambah ke Studio Buket Custom -->
+                        <button type="button" onclick="addStemFromCatalog('${flower.id}')" class="w-full py-2 px-4 rounded-full bg-petal-100/90 border border-petal-400/70 text-petal-800 text-xs font-bold hover:bg-petal-200 transition-colors cursor-pointer flex items-center justify-center gap-1.5">
+                            <span>✿</span> + Masukkan ke Buket Custom
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // =========================================================================
+        // LOGIKA STUDIO "BUILD YOUR OWN BOUQUET" & MODAL
+        // =========================================================================
+        // LOGIKA STUDIO "BUILD YOUR OWN BOUQUET" (VISUALISASI SVG LIVE & KONTROL)
+        // =========================================================================
+
+        function getTotalStemsCount() {
+            return Object.values(customBouquetStems).reduce((acc, val) => acc + val, 0);
+        }
+
+        function renderBuilderControls() {
+            const listEl = document.getElementById('builder-flower-list');
+            listEl.innerHTML = '';
+
+            const totalStems = getTotalStemsCount();
+
+            flowersData.forEach(flower => {
+                const count = customBouquetStems[flower.id] || 0;
+                const isSelected = count > 0;
+
+                const item = document.createElement('div');
+                item.className = `p-3 rounded-2xl border transition-all flex items-center justify-between gap-2.5 ${
+                    isSelected 
+                        ? 'bg-petal-100/95 border-petal-600 shadow-xs' 
+                        : 'bg-butter-100/70 border-moss-400/50 hover:bg-butter-100'
+                }`;
+
+                item.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-10 h-10 rounded-full bg-moss-100 border border-moss-500/40 shrink-0 flex items-center justify-center" aria-hidden="true">
+                            <svg viewBox="-30 -30 60 60" class="w-8 h-8">
+                                ${getFlowerHeadSVG(flower, 0, 0, 0.9, 0)}
+                            </svg>
+                        </div>
+                        <div class="truncate">
+                            <p class="text-xs sm:text-sm font-bold text-forest-900 truncate">${flower.name}</p>
+                            <p class="text-[11px] font-bold text-petal-800">${formatRupiah(flower.priceSatuan)}/tangkai</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="updateStemCount('${flower.id}', -1)" ${count === 0 ? 'disabled' : ''} aria-label="Kurangi ${flower.name}" class="w-7 h-7 rounded-full bg-butter-100 border border-forest-800/40 text-forest-900 font-bold text-sm flex items-center justify-center hover:bg-petal-200 disabled:opacity-40 cursor-pointer">
+                            −
+                        </button>
+                        <span class="w-5 text-center text-xs sm:text-sm font-bold text-forest-900">${count}</span>
+                        <button type="button" onclick="updateStemCount('${flower.id}', 1)" ${totalStems >= MAX_STEMS ? 'disabled' : ''} aria-label="Tambah ${flower.name}" class="w-7 h-7 rounded-full bg-forest-800 text-butter-100 font-bold text-sm flex items-center justify-center hover:bg-petal-600 disabled:opacity-40 cursor-pointer">
+                            +
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(item);
+            });
+        }
+
+        function renderWrappingOptions() {
+            const gridEl = document.getElementById('wrapping-options-grid');
+            gridEl.innerHTML = '';
+
+            wrappingPapers.forEach(wrap => {
+                const isSelected = wrap.id === selectedWrapId;
+                const priceLabel = wrap.price === 0 ? 'Termasuk (Rp 0)' : `+ ${formatRupiah(wrap.price)}`;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.setAttribute('role', 'radio');
+                btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+                btn.onclick = () => selectWrappingPaper(wrap.id);
+                btn.className = `text-left p-3.5 rounded-2xl border-2 transition-all flex items-start gap-3 cursor-pointer ${
+                    isSelected 
+                        ? 'bg-butter-100 border-forest-800 shadow-sm' 
+                        : 'bg-butter-100/65 border-moss-400/50 hover:bg-butter-100'
+                }`;
+
+                btn.innerHTML = `
+                    <span class="w-9 h-9 rounded-full shrink-0 border-2 border-forest-800/40 shadow-inner mt-0.5" style="background: linear-gradient(135deg, ${wrap.frontColor} 50%, ${wrap.backColor} 50%);" aria-hidden="true"></span>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs sm:text-sm font-bold text-forest-900 truncate">${wrap.name}</span>
+                            ${isSelected ? '<span class="text-xs font-bold text-petal-600">✓</span>' : ''}
+                        </div>
+                        <p class="text-[11px] font-semibold text-forest-800/80 leading-snug mt-0.5">${wrap.desc}</p>
+                        <span class="inline-block mt-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-moss-100 text-forest-800 border border-moss-400/40">
+                            ${priceLabel}
+                        </span>
+                    </div>
+                `;
+                gridEl.appendChild(btn);
+            });
+        }
+
+        // Render Visualisasi Buket SVG Live (Kertas Belakang -> Daun -> Tangkai & Kepala Bunga -> Lipatan Kertas Depan -> Pita)
+        function renderBouquetCanvas() {
+            const wrap = wrappingPapers.find(w => w.id === selectedWrapId) || wrappingPapers[0];
+            const wrapBackLayer = document.getElementById('wrap-back-layer');
+            const greeneryLayer = document.getElementById('greenery-layer');
+            const stemsLayer = document.getElementById('flowers-stems-layer');
+            const wrapFrontLayer = document.getElementById('wrap-front-layer');
+            const ribbonLayer = document.getElementById('ribbon-layer');
+
+            // 1. Kertas Pembungkus Belakang (Mengembang di belakang bunga)
+            wrapBackLayer.innerHTML = `
+                <path d="M105 145 Q200 105 295 145 L255 320 L145 320 Z" fill="${wrap.backColor}" stroke="${wrap.strokeColor}" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M85 180 Q135 145 170 215 L150 320 Z" fill="${wrap.frontColor}" stroke="${wrap.strokeColor}" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M315 180 Q265 145 230 215 L250 320 Z" fill="${wrap.frontColor}" stroke="${wrap.strokeColor}" stroke-width="1.8" stroke-linejoin="round"/>
+                ${wrap.pattern !== 'none' ? `<path d="M105 145 Q200 105 295 145 L255 320 L145 320 Z" fill="${wrap.pattern}"/>` : ''}
+            `;
+
+            // 2. Daun Eucalyptus & Filler Hijau di Dasar Buket
+            greeneryLayer.innerHTML = `
+                <g fill="#6B8E55" stroke="#264334" stroke-width="1.2">
+                    <path d="M165 260 Q115 215 108 175 Q145 190 175 250 Z"/>
+                    <path d="M235 260 Q285 215 292 175 Q255 190 225 250 Z"/>
+                    <path d="M185 250 Q150 175 155 140 Q185 170 195 245 Z" fill="#8AA874"/>
+                    <path d="M215 250 Q250 175 245 140 Q215 170 205 245 Z" fill="#8AA874"/>
+                </g>
+            `;
+
+            // 3. Susun Daftar Semua Tangkai Bunga yang Dipilih
+            let stemList = [];
+            flowersData.forEach(flower => {
+                const count = customBouquetStems[flower.id] || 0;
+                for (let i = 0; i < count; i++) {
+                    stemList.push(flower);
+                }
+            });
+
+            // Koordinat Posisi Kepala Bunga agar Tertata Seperti Buket Asli (Baris Belakang, Tengah, Depan)
+            const positions = [
+                { x: 200, y: 155, scale: 1.08, angle: 0 },     // Tengah atas
+                { x: 155, y: 170, scale: 1.0, angle: -15 },    // Kiri atas
+                { x: 245, y: 170, scale: 1.0, angle: 15 },     // Kanan atas
+                { x: 180, y: 202, scale: 1.05, angle: -8 },    // Tengah kiri
+                { x: 222, y: 202, scale: 1.05, angle: 8 },     // Tengah kanan
+                { x: 128, y: 208, scale: 0.95, angle: -24 },   // Samping kiri
+                { x: 272, y: 208, scale: 0.95, angle: 24 },    // Samping kanan
+                { x: 200, y: 235, scale: 1.08, angle: 0 },     // Fokus depan tengah
+                { x: 158, y: 238, scale: 0.98, angle: -14 },   // Depan kiri
+                { x: 242, y: 238, scale: 0.98, angle: 14 },    // Depan kanan
+                { x: 178, y: 132, scale: 0.9, angle: -10 },    // Puncak kiri
+                { x: 222, y: 132, scale: 0.9, angle: 10 }      // Puncak kanan
+            ];
+
+            let stemsSVG = '';
+            if (stemList.length === 0) {
+                stemsSVG = `
+                    <text x="200" y="215" text-anchor="middle" fill="#264334" font-family="Quicksand, sans-serif" font-weight="700" font-size="14">
+                        Pilih bunga di sebelah kanan
+                    </text>
+                    <text x="200" y="236" text-anchor="middle" fill="#8A2B46" font-family="Quicksand, sans-serif" font-weight="600" font-size="12">
+                        untuk mulai merangkai buketmu ✿
+                    </text>
+                `;
+            } else {
+                // Gambar tangkai hijau menuju titik ikatan pita (200, 325)
+                stemList.forEach((flower, idx) => {
+                    const pos = positions[idx % positions.length];
+                    stemsSVG += `<path d="M${pos.x} ${pos.y + 10} Q${(pos.x + 200) / 2} 275 200 335" stroke="#537240" stroke-width="4.2" fill="none" stroke-linecap="round"/>`;
+                });
+
+                // Gambar batang bawah keluar dari ikatan pita
+                stemList.forEach((flower, idx) => {
+                    const pos = positions[idx % positions.length];
+                    const bottomX = 200 + (200 - pos.x) * 0.25;
+                    stemsSVG += `<line x1="200" y1="335" x2="${bottomX}" y2="415" stroke="#537240" stroke-width="4" stroke-linecap="round"/>`;
+                });
+
+                // Gambar kepala bunga dari belakang ke depan
+                stemList.forEach((flower, idx) => {
+                    const pos = positions[idx % positions.length];
+                    stemsSVG += getFlowerHeadSVG(flower, pos.x, pos.y, pos.scale, pos.angle);
+                });
+            }
+            stemsLayer.innerHTML = stemsSVG;
+
+            // 4. Lipatan Kertas Pembungkus Bagian Depan (Menyelimuti bagian bawah bunga secara realistis)
+            wrapFrontLayer.innerHTML = `
+                <!-- Lipatan Sayap Kiri Depan -->
+                <path d="M98 232 Q150 255 200 328 L168 422 L128 395 Z" fill="${wrap.frontColor}" stroke="${wrap.strokeColor}" stroke-width="2" stroke-linejoin="round"/>
+                <!-- Lipatan Sayap Kanan Depan -->
+                <path d="M302 232 Q250 255 200 328 L232 422 L272 395 Z" fill="${wrap.frontColor}" stroke="${wrap.strokeColor}" stroke-width="2" stroke-linejoin="round"/>
+                <!-- Kerah Tengah Depan -->
+                <path d="M135 268 Q200 292 265 268 L225 345 L175 345 Z" fill="${wrap.foldShadow}" stroke="${wrap.strokeColor}" stroke-width="1.8" stroke-linejoin="round"/>
+                ${wrap.pattern !== 'none' ? `<path d="M98 232 Q150 255 200 328 L250 255 Q302 232 272 395 L232 422 L200 328 L168 422 L128 395 Z" fill="${wrap.pattern}"/>` : ''}
+            `;
+
+            // 5. Pita Satin & Kartu Tag Kecil Cha's Garden
+            ribbonLayer.innerHTML = `
+                <!-- Ekor Pita -->
+                <path d="M196 332 Q175 375 162 405 L174 398 L180 410 Q190 375 200 335 Z" fill="${wrap.ribbonColor}" stroke="#264334" stroke-width="1.2"/>
+                <path d="M204 332 Q225 375 238 405 L226 398 L220 410 Q210 375 200 335 Z" fill="${wrap.ribbonColor}" stroke="#264334" stroke-width="1.2"/>
+                <!-- Simpul Kupu-Kupu Pita -->
+                <path d="M200 330 C175 312, 165 338, 196 334 Z" fill="${wrap.ribbonColor}" stroke="#264334" stroke-width="1.3"/>
+                <path d="M200 330 C225 312, 235 338, 204 334 Z" fill="${wrap.ribbonColor}" stroke="#264334" stroke-width="1.3"/>
+                <rect x="193" y="324" width="14" height="14" rx="4" fill="${wrap.ribbonColor}" stroke="#264334" stroke-width="1.3"/>
+                <!-- Kartu Tag Kecil Cha's Garden -->
+                <g transform="translate(226, 344) rotate(12)">
+                    <rect x="0" y="0" width="54" height="26" rx="6" fill="#FDF1D6" stroke="#264334" stroke-width="1.2"/>
+                    <text x="27" y="11" text-anchor="middle" fill="#264334" font-family="Berkshire Swash, serif" font-size="8">Cha's Garden</text>
+                    <text x="27" y="20" text-anchor="middle" fill="#C44D6E" font-family="Quicksand, sans-serif" font-weight="700" font-size="6.5">★ Custom ★</text>
+                </g>
+            `;
+        }
+
+        // Update Ringkasan Harga & Puisi Makna Buket Custom
+        function updateBuilderSummary() {
+            const totalStems = getTotalStemsCount();
+            document.getElementById('stem-counter-badge').textContent = `${totalStems} / ${MAX_STEMS} Tangkai`;
+
+            const wrap = wrappingPapers.find(w => w.id === selectedWrapId) || wrappingPapers[0];
+            let flowersCost = 0;
+            let selectedNames = [];
+            let meanings = [];
+
+            flowersData.forEach(flower => {
+                const count = customBouquetStems[flower.id] || 0;
+                if (count > 0) {
+                    flowersCost += flower.priceSatuan * count;
+                    selectedNames.push(`${count} ${flower.name}`);
+                    meanings.push(flower.meaningShort.toLowerCase());
+                }
+            });
+
+            const grandTotal = flowersCost + wrap.price;
+            document.getElementById('builder-total-price').textContent = formatRupiah(grandTotal);
+
+            if (selectedNames.length === 0) {
+                document.getElementById('builder-summary-text').textContent = `Belum ada bunga dipilih • Kertas: ${wrap.name}`;
+                document.getElementById('custom-bouquet-poem').textContent = `"Pilih tangkai bunga favoritmu di sebelah kanan untuk merangkai puisi makna buket yang istimewa."`;
+            } else {
+                document.getElementById('builder-summary-text').textContent = `${selectedNames.join(', ')} + ${wrap.name}`;
+                const joinedMeanings = meanings.length === 1 
+                    ? meanings[0] 
+                    : meanings.slice(0, -1).join(', ') + ' serta ' + meanings[meanings.length - 1];
+                document.getElementById('custom-bouquet-poem').textContent = `"Rangkaian khusus ini memadukan ${joinedMeanings}—terbungkus indah dalam ${wrap.name}."`;
+            }
+        }
+
+        function refreshStudio() {
+            renderBuilderControls();
+            renderWrappingOptions();
+            renderBouquetCanvas();
+            updateBuilderSummary();
+        }
+
+        function updateStemCount(flowerId, delta) {
+            const currentTotal = getTotalStemsCount();
+            const currentCount = customBouquetStems[flowerId] || 0;
+            const nextCount = currentCount + delta;
+
+            if (nextCount < 0) return;
+            if (delta > 0 && currentTotal >= MAX_STEMS) return;
+
+            if (nextCount === 0) {
+                delete customBouquetStems[flowerId];
+            } else {
+                customBouquetStems[flowerId] = nextCount;
+            }
+            refreshStudio();
+        }
+
+        function selectWrappingPaper(wrapId) {
+            selectedWrapId = wrapId;
+            refreshStudio();
+        }
+
+        function addStemFromCatalog(flowerId) {
+            const currentTotal = getTotalStemsCount();
+            if (currentTotal < MAX_STEMS) {
+                customBouquetStems[flowerId] = (customBouquetStems[flowerId] || 0) + 1;
+                refreshStudio();
+            }
+            document.getElementById('studio-buket').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetBouquet() {
+            customBouquetStems = {};
+            selectedWrapId = 'blush-silk';
+            refreshStudio();
+        }
+
+        function randomizeBouquet() {
+            customBouquetStems = {};
+            const targetStems = 6;
+            for (let i = 0; i < targetStems; i++) {
+                const randFlower = flowersData[Math.floor(Math.random() * flowersData.length)];
+                customBouquetStems[randFlower.id] = (customBouquetStems[randFlower.id] || 0) + 1;
+            }
+            const randWrap = wrappingPapers[Math.floor(Math.random() * wrappingPapers.length)];
+            selectedWrapId = randWrap.id;
+            refreshStudio();
+        }
+
+        // Kirim Rangkaian Buket Custom ke Formulir Pemesanan
+        function sendCustomBouquetToOrder() {
+            const totalStems = getTotalStemsCount();
+            if (totalStems === 0) {
+                // Tambahkan minimal 1 Peony otomatis jika kosong agar tidak galat
+                customBouquetStems['peony'] = 1;
+                refreshStudio();
+            }
+
+            const wrap = wrappingPapers.find(w => w.id === selectedWrapId) || wrappingPapers[0];
+            let unitPrice = wrap.price;
+            let items = [];
+
+            flowersData.forEach(flower => {
+                const count = customBouquetStems[flower.id] || 0;
+                if (count > 0) {
+                    unitPrice += flower.priceSatuan * count;
+                    items.push(`${count} ${flower.name}`);
+                }
+            });
+
+            const summaryStr = `${items.join(', ')} (Kertas: ${wrap.name})`;
+            activeCustomOrderData = {
+                summary: summaryStr,
+                unitPrice: unitPrice
+            };
+
+            const formatSelect = document.getElementById('format-select');
+            formatSelect.value = 'custom';
+            document.getElementById('quantity-input').value = 1;
+
+            const customBox = document.getElementById('custom-order-box');
+            document.getElementById('custom-order-detail-text').textContent = summaryStr;
+            customBox.classList.remove('hidden');
+
+            updateEstimatedPrice();
+
+            const orderSection = document.getElementById('pesan');
+            orderSection.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                document.getElementById('customer-name').focus();
+            }, 500);
+        }
+
+        // Ubah Mode Pembelian (Satuan vs Buket)
+        function setPurchaseMode(mode) {
+            currentMode = mode;
+            const btnSatuan = document.getElementById('btn-mode-satuan');
+            const btnBuket = document.getElementById('btn-mode-buket');
+
+            if (mode === 'satuan') {
+                btnSatuan.className = 'px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all bg-forest-800 text-butter-100 shadow-xs cursor-pointer';
+                btnSatuan.setAttribute('aria-pressed', 'true');
+                btnBuket.className = 'px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all text-forest-800 hover:bg-butter-100 cursor-pointer';
+                btnBuket.setAttribute('aria-pressed', 'false');
+            } else {
+                btnBuket.className = 'px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all bg-petal-600 text-butter-100 shadow-xs cursor-pointer';
+                btnBuket.setAttribute('aria-pressed', 'true');
+                btnSatuan.className = 'px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all text-forest-800 hover:bg-butter-100 cursor-pointer';
+                btnSatuan.setAttribute('aria-pressed', 'false');
+            }
+
+            renderFlowers();
+        }
+
+        // Filter Kategori Bunga
+        function filterFlowers(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'filter-btn active-filter px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-petal-600 text-butter-100 border border-forest-800/30 transition-all cursor-pointer';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-petal-100 text-forest-800 border border-moss-500/50 hover:bg-moss-100 transition-all cursor-pointer';
+                }
+            });
+            renderFlowers();
+        }
+
+        // Buka Modal Detail Arti Bunga
+        function openFlowerModal(flowerId) {
+            const flower = flowersData.find(f => f.id === flowerId);
+            if (!flower) return;
+
+            // Render Vektor SVG ke dalam Modal
+            const modalSvg = document.getElementById('modal-svg');
+            modalSvg.innerHTML = `
+                <path d="M0 45 Q8 15 0 -10" stroke="#537240" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M-2 20 Q-16 12 -10 4 Q-3 8 -2 20 Z" fill="#8AA874" stroke="#264334" stroke-width="1.1"/>
+                ${getFlowerHeadSVG(flower, 0, -18, 1.45, 0)}
+            `;
+
+            document.getElementById('modal-category-badge').textContent = flower.categoryLabel;
+            document.getElementById('modal-latin').textContent = flower.latin;
+            document.getElementById('modal-title').textContent = flower.name;
+            document.getElementById('modal-meaning-short').textContent = `"${flower.meaningShort}"`;
+            document.getElementById('modal-meaning-desc').textContent = flower.meaningDesc;
+            document.getElementById('modal-price-satuan').textContent = `${formatRupiah(flower.priceSatuan)} / tangkai`;
+            document.getElementById('modal-price-buket').textContent = `${formatRupiah(flower.priceBuket)} / buket`;
+
+            document.getElementById('modal-select-satuan').onclick = () => {
+                closeFlowerModal();
+                quickOrder(flower.id, 'satuan');
+            };
+            document.getElementById('modal-select-buket').onclick = () => {
+                closeFlowerModal();
+                quickOrder(flower.id, 'buket');
+            };
+
+            const modal = document.getElementById('flower-modal');
+            modal.classList.remove('hidden');
+            document.getElementById('close-modal-btn').focus();
+        }
+
+        function closeFlowerModal() {
+            document.getElementById('flower-modal').classList.add('hidden');
+        }
+
+        // Isi Otomatis Formulir Pesanan & Gulir Halus
+        function quickOrder(flowerId, format) {
+            const flowerSelect = document.getElementById('flower-select');
+            const formatSelect = document.getElementById('format-select');
+            
+            flowerSelect.value = flowerId;
+            formatSelect.value = format;
+            document.getElementById('custom-order-box').classList.add('hidden');
+            updateEstimatedPrice();
+
+            const orderSection = document.getElementById('pesan');
+            orderSection.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                document.getElementById('customer-name').focus();
+            }, 500);
+        }
+
+        // Hitung Estimasi Harga pada Formulir
+        function updateEstimatedPrice() {
+            const flowerId = document.getElementById('flower-select').value;
+            const format = document.getElementById('format-select').value;
+            const qty = Math.max(1, parseInt(document.getElementById('quantity-input').value) || 1);
+            const customBox = document.getElementById('custom-order-box');
+
+            let unitPrice = 0;
+
+            if (format === 'custom') {
+                // Gunakan data dari Studio Buket Custom
+                if (!activeCustomOrderData) {
+                    const wrap = wrappingPapers.find(w => w.id === selectedWrapId) || wrappingPapers[0];
+                    let calc = wrap.price;
+                    let list = [];
+                    flowersData.forEach(f => {
+                        const c = customBouquetStems[f.id] || 0;
+                        if (c > 0) {
+                            calc += f.priceSatuan * c;
+                            list.push(`${c} ${f.name}`);
+                        }
+                    });
+                    activeCustomOrderData = {
+                        summary: `${list.join(', ')} (Kertas: ${wrap.name})`,
+                        unitPrice: calc
+                    };
+                }
+                document.getElementById('custom-order-detail-text').textContent = activeCustomOrderData.summary;
+                customBox.classList.remove('hidden');
+                unitPrice = activeCustomOrderData.unitPrice;
+            } else {
+                customBox.classList.add('hidden');
+                const flower = flowersData.find(f => f.id === flowerId) || flowersData[0];
+                unitPrice = format === 'satuan' ? flower.priceSatuan : flower.priceBuket;
+            }
+
+            const total = unitPrice * qty;
+            document.getElementById('estimated-price').textContent = formatRupiah(total);
+        }
+
+        // Inisialisasi Opsi Select Bunga & Event Listener
+        document.addEventListener('DOMContentLoaded', () => {
+            const flowerSelect = document.getElementById('flower-select');
+            flowersData.forEach(flower => {
+                const opt = document.createElement('option');
+                opt.value = flower.id;
+                opt.textContent = `${flower.name} (${flower.meaningShort})`;
+                flowerSelect.appendChild(opt);
+            });
+
+            renderFlowers();
+            refreshStudio();
+            updateEstimatedPrice();
+
+            // Event perubahan input formulir
+            flowerSelect.addEventListener('change', updateEstimatedPrice);
+            document.getElementById('format-select').addEventListener('change', updateEstimatedPrice);
+            document.getElementById('quantity-input').addEventListener('input', updateEstimatedPrice);
+
+            // Toggle Menu Mobile
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileBtn.addEventListener('click', () => {
+                const isExpanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+                mobileBtn.setAttribute('aria-expanded', !isExpanded);
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Tutup menu mobile saat tautan diklik
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // Tutup modal via tombol atau Escape
+            document.getElementById('close-modal-btn').addEventListener('click', closeFlowerModal);
+            document.getElementById('flower-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'flower-modal') closeFlowerModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeFlowerModal();
+            });
+
+            // Submit Formulir Pemesanan
+            document.getElementById('order-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('customer-name').value.trim();
+                const flowerId = flowerSelect.value;
+                const format = document.getElementById('format-select').value;
+                const qty = parseInt(document.getElementById('quantity-input').value);
+                const message = document.getElementById('card-message').value.trim();
+                const errorEl = document.getElementById('form-error');
+
+                if (!name) {
+                    errorEl.textContent = 'Mohon isi nama pemesan terlebih dahulu ya.';
+                    errorEl.classList.remove('hidden');
+                    document.getElementById('customer-name').focus();
+                    return;
+                }
+                if (isNaN(qty) || qty < 1) {
+                    errorEl.textContent = 'Jumlah pesanan minimal adalah 1.';
+                    errorEl.classList.remove('hidden');
+                    document.getElementById('quantity-input').focus();
+                    return;
+                }
+
+                errorEl.classList.add('hidden');
+                const totalText = document.getElementById('estimated-price').textContent;
+                let summary = '';
+
+                if (format === 'custom' && activeCustomOrderData) {
+                    summary = `Terima kasih, <strong>${name}</strong>! Pesanan <strong>${qty} Buket Custom</strong> berisi <em>${activeCustomOrderData.summary}</em> (Total: <strong>${totalText}</strong>) telah masuk ke antrean florist kami beserta kartu puisi makna bunga.${message ? `<br>Catatan kartu ucapan: <em>"${message}"</em>` : ''}`;
+                } else {
+                    const flower = flowersData.find(f => f.id === flowerId);
+                    const formatText = format === 'satuan' ? 'Satuan (Per Tangkai)' : 'Rangkaian Buket';
+                    summary = `Terima kasih, <strong>${name}</strong>! Pesananmu berupa <strong>${qty} ${formatText} ${flower.name}</strong> (Total: <strong>${totalText}</strong>) telah masuk ke antrean florist kami beserta kartu makna <em>"${flower.meaningShort}"</em>.${message ? `<br>Catatan kartu ucapan: <em>"${message}"</em>` : ''}`;
+                }
+
+                document.getElementById('confirmation-details').innerHTML = summary;
+                document.getElementById('order-confirmation').classList.remove('hidden');
+                document.getElementById('order-form').classList.add('hidden');
+            });
+        });
+
+        function resetOrderForm() {
+            document.getElementById('order-form').reset();
+            document.getElementById('custom-order-box').classList.add('hidden');
+            document.getElementById('order-form').classList.remove('hidden');
+            document.getElementById('order-confirmation').classList.add('hidden');
+            updateEstimatedPrice();
+        }
+    </script>
+</body>
+</html>
