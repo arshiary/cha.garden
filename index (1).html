@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cha's Garden - Toko Bunga Whimsical & Florist</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts untuk nuansa Storybook Whimsical -->
+    <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Playfair+Display:ital,wght@0,600;1,400&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header & Navigasi -->
+    <header class="header">
+        <div class="logo-container">
+            <svg class="logo-icon" viewBox="0 0 100 100" width="40" height="40">
+                <circle cx="50" cy="50" r="40" fill="#E3ECD9" stroke="#2D4A3E" stroke-width="3"/>
+                <path d="M50 20 Q60 40 80 50 Q60 60 50 80 Q40 60 20 50 Q40 40 50 20 Z" fill="#C95676"/>
+                <circle cx="50" cy="50" r="10" fill="#FDF1D6"/>
+            </svg>
+            <h1>Cha's Garden</h1>
+        </div>
+        <nav class="nav-links">
+            <a href="#katalog">Katalog Bunga</a>
+            <a href="#studio">Studio Buket</a>
+            <a href="#tentang">Tentang Kami</a>
+            <a href="#pesan" class="nav-btn">Pesan Sekarang</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge-whimsical">✨ Taman Dongeng & Florist Artistik</span>
+            <h2>Ungkapkan Perasaanmu Lewat Keindahan Kelopak Bunga</h2>
+            <p>Selamat datang di Cha's Garden. Tempat di mana setiap tangkai bunga membawa cerita, kehangatan, dan keajaiban kecil untuk harimu.</p>
+            <div class="hero-buttons">
+                <a href="#studio" class="btn-primary">Rakit Buketmu Sendiri</a>
+                <a href="#katalog" class="btn-secondary">Lihat Koleksi Bunga</a>
+            </div>
+        </div>
+        <div class="hero-illustration">
+            <svg viewBox="0 0 300 300" class="floating-flower">
+                <circle cx="150" cy="150" r="120" fill="#FBE0E6" opacity="0.6"/>
+                <path d="M150 50 Q180 100 150 150 Q120 100 150 50 Z" fill="#C95676" opacity="0.8"/>
+                <path d="M150 150 Q180 200 150 250 Q120 200 150 150 Z" fill="#C95676" opacity="0.8"/>
+                <path d="M50 150 Q100 180 150 150 Q100 120 50 150 Z" fill="#C95676" opacity="0.8"/>
+                <path d="M150 150 Q200 180 250 150 Q200 120 150 150 Z" fill="#C95676" opacity="0.8"/>
+                <circle cx="150" cy="150" r="35" fill="#FDF1D6"/>
+                <circle cx="150" cy="150" r="20" fill="#D4AF37" opacity="0.5"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Katalog Bunga Interaktif & Arti Bunga -->
+    <section id="katalog" class="catalog-section">
+        <div class="section-title">
+            <h3>Katalog Floriografi & Makna Bunga</h3>
+            <p>Pilih bunga favoritmu dan temukan makna tersembunyi di baliknya.</p>
+        </div>
+
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all">Semua Bunga</button>
+            <button class="filter-btn" data-filter="romantis">Romantis & Cinta</button>
+            <button class="filter-btn" data-filter="persahabatan">Persahabatan & Kebahagiaan</button>
+            <button class="filter-btn" data-filter="apresiasi">Apresiasi & Ketulusan</button>
+        </div>
+
+        <div class="flower-grid" id="flowerGrid">
+            <!-- Data Bunga di-generate melalui script.js -->
+        </div>
+    </section>
+
+    <!-- Studio: Build Your Own Bouquet -->
+    <section id="studio" class="studio-section">
+        <div class="section-title">
+            <h3>Studio "Rakit Buket Impianmu"</h3>
+            <p>Visualisasikan buket custom pilihanmu secara langsung!</p>
+        </div>
+
+        <div class="studio-container">
+            <!-- Panel Kontrol Kustomisasi -->
+            <div class="studio-controls">
+                <div class="control-group">
+                    <h4>1. Pilih Jenis Bunga (Maks. 12 Tangkai)</h4>
+                    <div id="bouquetSelector" class="bouquet-selector"></div>
+                </div>
+
+                <div class="control-group">
+                    <h4>2. Pilih Kertas Pembungkus (Wrapping Paper)</h4>
+                    <div class="wrapping-options">
+                        <label class="wrap-option"><input type="radio" name="wrapping" value="Blush Silk Tissue" checked> Blush Silk Tissue (Pink Lembut)</label>
+                        <label class="wrap-option"><input type="radio" name="wrapping" value="Sage Botanical Kraft"> Sage Botanical Kraft (Hijau Vintage)</label>
+                        <label class="wrap-option"><input type="radio" name="wrapping" value="Buttercream Lace"> Buttercream Lace (Krim Renda)</label>
+                        <label class="wrap-option"><input type="radio" name="wrapping" value="Lavender Mist Cellophane"> Lavender Mist Cellophane</label>
+                        <label class="wrap-option"><input type="radio" name="wrapping" value="Midnight Forest Velvet"> Midnight Forest Velvet (Eksklusif)</label>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h4>3. Opsi Pembelian</h4>
+                    <div class="purchase-type-toggle">
+                        <label><input type="radio" name="purchaseType" value="satuan" checked> Beli Satuan (Per Tangkai)</label>
+                        <label><input type="radio" name="purchaseType" value="buket"> Rangkaian Buket Utuh</label>
+                    </div>
+                </div>
+
+                <div class="studio-summary">
+                    <p><strong>Total Estimasi:</strong> <span id="studioPrice">Rp 0</span></p>
+                    <button id="sendToOrderBtn" class="btn-primary">Kirim Rangkaian ke Formulir Pesanan</button>
+                </div>
+            </div>
+
+            <!-- Canvas Live Preview Buket -->
+            <div class="studio-preview">
+                <div class="bouquet-canvas-box">
+                    <div class="ribbon-tag">Cha's Garden Custom</div>
+                    <!-- SVG Live Preview Wrapper -->
+                    <svg viewBox="0 0 300 400" class="live-bouquet-svg" id="liveBouquetSvg">
+                        <!-- Lapisan Kertas Pembungkus Belakang -->
+                        <path d="M70 180 L100 370 L200 370 L230 180 Z" fill="#FBE0E6" stroke="#2D4A3E" stroke-width="2" opacity="0.8" id="svgWrappingBack"/>
+                        <!-- Tangkai Bunga -->
+                        <g id="svgStems" stroke="#4A7C59" stroke-width="4" stroke-linecap="round"></g>
+                        <!-- Kepala Bunga (Dirender Dinamis) -->
+                        <g id="svgFlowerHeads"></g>
+                        <!-- Lapisan Kertas Pembungkus Depan & Pita -->
+                        <path d="M80 220 L110 380 L190 380 L220 220 Z" fill="#E3ECD9" stroke="#2D4A3E" stroke-width="2" opacity="0.9" id="svgWrappingFront"/>
+                        <ellipse cx="150" cy="310" rx="25" ry="12" fill="#C95676"/>
+                        <path d="M130 320 Q150 350 140 370 M170 320 Q150 350 160 370" fill="none" stroke="#C95676" stroke-width="6" stroke-linecap="round"/>
+                    </svg>
+                    <div class="bouquet-poem" id="bouquetPoem">
+                        <em>"Buket mungil penuh kehangatan, dirangkai dengan cinta dari taman."</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulir Pemesanan & Kartu Ucapan -->
+    <section id="pesan" class="order-section">
+        <div class="section-title">
+            <h3>Formulir Pemesanan & Kartu Ucapan</h3>
+            <p>Lengkapi detail pesanan dan tuliskan pesan manismu di sini.</p>
+        </div>
+
+        <form class="order-form" id="orderForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="pemesan">Nama Pemesan:</label>
+                    <input type="text" id="pemesan" required placeholder="Masukkan nama panggilanmu">
+                </div>
+                <div class="form-group">
+                    <label for="kontak">Kontak (WhatsApp / Surel):</label>
+                    <input type="text" id="kontak" required placeholder="Contoh: 081234567890">
+                </div>
+                <div class="form-group full-width">
+                    <label for="orderSummaryText">Rincian Pilihan Bunga & Pembungkus:</label>
+                    <textarea id="orderSummaryText" rows="3" readonly placeholder="Belum ada bunga dipilih. Silakan pilih dari katalog atau studio buket."></textarea>
+                </div>
+                <div class="form-group full-width">
+                    <label for="kartuUcapan">Pesan Kartu Ucapan (Whimsical Note):</label>
+                    <textarea id="kartuUcapan" rows="3" placeholder="Tuliskan kata-kata indah untuk penerima buket..."></textarea>
+                </div>
+            </div>
+            <button type="submit" class="btn-primary btn-submit">Pesan Sekarang via WhatsApp</button>
+        </form>
+    </section>
+
+    <!-- Tentang Kami & Footer -->
+    <footer id="tentang" class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Cha's Garden</h3>
+                <p>Toko bunga artisanal dengan sentuhan dongeng dan keindahan alam. Dibuat dengan penuh cinta untuk setiap momen istimewamu.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigasi Cepat</h4>
+                <a href="#katalog">Katalog Bunga</a>
+                <a href="#studio">Studio Buket</a>
+                <a href="#pesan">Pesan</a>
+            </div>
+            <div class="footer-social">
+                <h4>Media Sosial</h4>
+                <p>Instagram: @chas.garden</p>
+                <p>Email: hello@chasgarden.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026/2027 Cha's Garden. Hak Cipta Dilindungi Undang-Undang.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
